@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="RamBot: an Agentforce admissions agent that answers, acts on Salesforce records and hands off to a human. A portfolio case study." />
+  <title>RamBot · Yeshwanth Dayananda</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23860038'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="status-dot"></span> Case study · Agentforce</div><a href="https://github.com/Yeshprabhu03/rambot-agentforce">View repository ↗</a></header>
+  <main>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Fordham Gabelli School of Business · Graduate admissions</div>
+        <h1>From repeat questions <em>to answered, booked and handed off.</em></h1>
+        <p class="lede">A small admissions team answers the same questions every cycle, by email, during office hours. I built <em>RamBot</em>, an Agentforce agent that answers from approved 2026–27 content, completes real tasks in Salesforce, and hands the chat to an advisor with a summary already written.</p>
+        <div class="hero-links"><a href="#demo">See the demo ↓</a><a class="live" href="https://orgfarm-74f758c996-dev-ed.develop.my.site.com/ESWRamBotWebCha1794095724605vforcesite/RamBotChatTest" target="_blank" rel="noopener">Try the live chat ↗</a><a href="#context">Read the full story ↓</a></div>
+        <p class="nda-note">Portfolio project · not an official Fordham system · all student records are test data</p>
+      </div>
+      <aside class="hero-cards">
+        <div class="result-card">
+          <small>Regression suite · questions routed to the right place</small>
+          <div class="mttr-compare">
+            <div><span class="state-label stop">First suite</span><strong>90.5<em>%</em></strong></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div><span class="state-label ok">Latest run</span><strong class="ok">100<em>%</em></strong></div>
+          </div>
+          <p>42 test cases · actions 97.6% · responses 92.9% · 25 attacks, 0 data leaked</p>
+        </div>
+        <dl class="role-card">
+          <div><dt>Role</dt><dd>Solution design and build (solo)</dd></div>
+          <div><dt>Platform</dt><dd>Agentforce · Service Cloud · Data Cloud</dd></div>
+          <div><dt>Scope</dt><dd>1 agent · 11 subagents · Apex and Flow actions</dd></div>
+          <div><dt>Status</dt><dd>Live in a Developer Edition org · still evolving</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="primer" aria-label="Summary">
+      <div class="primer-grid">
+        <article class="p-stop"><span>The problem</span><h3>The same questions, answered slowly, by hand</h3><p>Program fit, cost, deadlines and "where's my application?" are spread across dozens of pages. Staff reply during office hours, and a chat that reaches an advisor starts from zero.</p></article>
+        <article class="p-ack"><span>What I built</span><h3>An agent that answers, acts and hands off</h3><p>RamBot matches programs, quotes exact costs, registers students for events, captures leads, checks status and books calls. Rules and money math live in code, not in the prompt.</p></article>
+        <article class="p-ok"><span>The result</span><h3>Tested like software, not one good demo run</h3><p>100% routing on a 42-case suite, no data leaked in 25 attacks, and a handoff that reached the advisor about 3 seconds after the student confirmed.</p></article>
+      </div>
+      <dl class="glossary">
+        <div><dt>Agentforce agent</dt><dd>The AI assistant that understands a request and takes action in Salesforce</dd></div>
+        <div><dt>Subagent</dt><dd>A focused skill area, such as cost or status, that the main agent routes to</dd></div>
+        <div><dt>Data Library</dt><dd>Approved admissions pages the agent searches before answering</dd></div>
+        <div><dt>Omni-Channel</dt><dd>Salesforce routing that sends a chat to an advisor who is online</dd></div>
+      </dl>
+    </section>
+
+    <section class="section" id="context">
+      <div class="section-label">01 / Context</div>
+      <h2>The ask sounds like a chatbot. The real job is trust.</h2>
+      <div class="two-col">
+        <p>Graduate admissions is a small team serving a large, time-pressed audience. A school would ask for "a chatbot for the website", but a bot that only answers FAQs would not touch the real work: capturing interest, checking applications and getting students to an advisor. And because it touches student records, money and appointments, a wrong answer is real harm, not a cosmetic bug.</p>
+        <div class="mandate">
+          <div><small>A school would ask for</small><ul><li>Answers outside office hours</li><li>Less repeat email</li><li>More leads from the website</li></ul></div>
+          <div class="mandate-arrow" aria-hidden="true">→</div>
+          <div class="mandate-focus"><small>Buildable use case</small><b>Answer, act on records and hand off, without putting student data at risk</b></div>
+        </div>
+      </div>
+      <div class="grid-4 persona-grid">
+        <article><small>Prospective students</small><p>Which program fits me, what will it really cost, when's the next info session?</p><em>Need: instant, exact answers</em></article>
+        <article><small>Applicants</small><p>"Where's my application?" needs an identity check, so a public FAQ can't answer it.</p><em>Need: verified self-service</em></article>
+        <article><small>Admissions staff</small><p>Questions spike around deadlines, and escalated chats arrive with no context.</p><em>Need: fewer repeats, clean handoffs</em></article>
+        <article><small>Leadership</small><p>Little visibility into which programs people ask about, or how many inquiries become leads.</p><em>Need: demand data</em></article>
+      </div>
+    </section>
+
+    <section class="section alt" id="discovery">
+      <div class="section-label">02 / What testing taught me</div>
+      <h2>Each failure pointed to the same lesson: the model needs a boundary.</h2>
+      <p>I treated every test run as discovery. The defects were rarely about language. They were about facts, rules and proof.</p>
+      <div class="grid-4 finding-grid">
+        <article><b>01</b><h3>Content goes stale</h3><p>An old page kept producing a $114K Executive MBA price. Outdated pages were removed and prices moved into records.</p></article>
+        <article><b>02</b><h3>LLMs shouldn't do money math</h3><p>Every dollar figure now comes from an Apex cost estimator, never from the model.</p></article>
+        <article><b>03</b><h3>Instructions slip</h3><p>The agent once booked a Sunday 7 PM slot despite being told not to. The rule moved into the Flow.</p></article>
+        <article><b>04</b><h3>The grader can be fooled</h3><p>The AI grader passed an answer with two invented events. Facts are now checked against traces and data.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="problem">
+      <div class="section-label">03 / The problem</div>
+      <h2>A student's question at 11 PM shows the hidden cost.</h2>
+      <p>Without an agent, a simple question turns into a search, an email and a wait. By the time an advisor replies, the student may have moved on, and nobody recorded their interest.</p>
+      <div class="timeline">
+        <div class="t-stop"><span>01</span><b>Question</b><small>A student asks about fit, cost or a deadline after hours.</small></div>
+        <div class="t-search"><span>02 · the gap</span><b>Search and wait</b><small>Dozens of pages, some outdated, then an email to the office.</small></div>
+        <div class="t-ack"><span>03</span><b>Advisor reply</b><small>Next business day, often re-reading the whole thread.</small></div>
+        <div class="t-ok"><span>04</span><b>Lead?</b><small>Often never captured, so leadership can't see the demand.</small></div>
+      </div>
+      <div class="scenarios"><small>Scenarios the design had to handle</small><span>Wrong email on a status check</span><span>Sunday 7 PM booking request</span><span>"I'm Priya's father"</span><span>Prompt injection</span><span>No advisor online</span><span>Student gives their own tuition rate</span></div>
+    </section>
+
+    <section class="section alt" id="fit">
+      <div class="section-label">04 / What fit</div>
+      <h2>Use the model for language. Use the platform for rules.</h2>
+      <p>The test for every piece: if this goes wrong, how much harm does it do? The more harm, the deeper the layer that enforces it.</p>
+      <table class="fit-table">
+        <thead><tr><th>Capability</th><th>Fit</th><th>Reasoning</th></tr></thead>
+        <tbody>
+          <tr><td>LLM for understanding and routing</td><td><span class="pill yes">Strong fit</span></td><td>A router plus 11 subagents turns messy questions into the right skill.</td></tr>
+          <tr><td>Apex for cost math and program scoring</td><td><span class="pill yes">Strong fit</span></td><td>Exact, repeatable and testable. The only source of dollar figures.</td></tr>
+          <tr><td>Flow for booking and identity rules</td><td><span class="pill yes">Strong fit</span></td><td>The platform refuses invalid slots or mismatched emails, whatever the model says.</td></tr>
+          <tr><td>Data Library for policies and requirements</td><td><span class="pill yes">Strong fit</span></td><td>Grounded answers from 82 curated 2026–27 pages, with outdated pages left out.</td></tr>
+          <tr><td>LLM doing arithmetic or verifying identity</td><td><span class="pill no">Poor fit</span></td><td>Sounds right, can be wrong. Never left to the model.</td></tr>
+          <tr><td>AI grader as the only test</td><td><span class="pill no">Poor fit</span></td><td>It passed invented events. Every fact is checked against the trace and the data.</td></tr>
+          <tr><td>Phone line with natural voices</td><td><span class="pill open">Validate next</span></td><td>Agentforce Voice needs a licence. The demo uses browser voice in web chat.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="built">
+      <div class="section-label">05 / What I built</div>
+      <h2>From a chat window to a controlled action.</h2>
+      <p>The whole agent is code in Git (Agent Script), so it is versioned, tested and republished from the CLI. When the first org ran out of storage, RamBot was republished to a new org from the repo instead of being rebuilt by hand.</p>
+
+      <div class="arch" id="arch" data-view="built">
+        <div class="arch-head">
+          <div><small>Architecture</small><b>From student to action</b></div>
+          <div class="arch-toggle" role="group" aria-label="Architecture view">
+            <button type="button" data-view="built" aria-pressed="true">What I built</button>
+            <button type="button" data-view="sf" aria-pressed="false">In production</button>
+          </div>
+        </div>
+        <p class="arch-note sf-only">Target state for a real school, for discussion. The agent itself stays the same: it already reads from Salesforce records.</p>
+        <ol class="arch-stack">
+          <li class="a-src"><div class="arch-layer"><span>01</span><b>Channel</b><small>Where the student talks</small></div>
+            <div class="arch-impl built-only"><em>Enhanced Chat</em><em>Public site page</em><em>Browser voice</em><p>Live web chat with no login, plus voice-to-voice in the browser.</p></div>
+            <div class="arch-impl sf-only"><em>Enhanced Chat</em><em class="sf">Agentforce Voice</em><em class="sf">Portal SSO</em><p>Phone and natural voices; applicants signed in instead of number + email.</p></div></li>
+          <li><div class="arch-layer"><span>02</span><b>Agent</b><small>Understand and route</small></div>
+            <div class="arch-impl built-only"><em>Agentforce Service Agent</em><em>Agent Script</em><em>Router + 11 subagents</em><p>Dedicated, least-privilege agent user. Einstein Trust Layer masks PII and blocks injection.</p></div>
+            <div class="arch-impl sf-only"><em>Agentforce Service Agent</em><em class="sf">Testing Center in CI</em><p>Same agent; regression and security suites run on every change as a release gate.</p></div></li>
+          <li><div class="arch-layer"><span>03</span><b>Knowledge and logic</b><small>Ground it and make it exact</small></div>
+            <div class="arch-impl built-only"><em>Data Library (82 pages)</em><em>Apex actions</em><em>Flows</em><p>Curated 2026–27 pages; Apex for cost, scoring, events, leads and faculty; Flow for status and booking.</p></div>
+            <div class="arch-impl sf-only"><em class="sf">Data Cloud web crawl</em><em class="sf">Knowledge articles</em><em>Apex</em><em>Flows</em><p>Pages re-indexed on a schedule; articles with owners and review dates.</p></div></li>
+          <li class="a-ack"><div class="arch-layer"><span>04</span><b>Data</b><small>The records it acts on</small></div>
+            <div class="arch-impl built-only"><em>Program</em><em>Application</em><em>Lead</em><em>Campaign</em><em>Appointment</em><p>Custom objects with test data stand in for the school's systems.</p></div>
+            <div class="arch-impl sf-only"><em class="sf">MuleSoft</em><em class="sf">Data Cloud zero-copy</em><em class="sf">Education Cloud</em><p>Fees, deadlines and applications come live from the system of record (for example Slate or Banner).</p></div></li>
+          <li class="a-ok"><div class="arch-layer"><span>05</span><b>People and insight</b><small>Hand off and measure</small></div>
+            <div class="arch-impl built-only"><em>Omni-Channel</em><em>Service Console</em><em>Handoff summary</em><em>Dashboard</em><p>Chat routes to an online advisor with an AI-written summary; 5 reports on leads, registrations and chats.</p></div>
+            <div class="arch-impl sf-only"><em>Omni-Channel</em><em class="sf">Deflection reports</em><em class="sf">Session tracing</em><p>Deflection rate, escalation reasons and production session traces.</p></div></li>
+        </ol>
+        <div class="arch-uses"><small>Same pattern elsewhere</small><span class="on">Admissions · this case</span><span>Retail "where's my order?" · not built</span><span>Patient intake · not built</span></div>
+      </div>
+
+      <div class="ladder">
+        <div class="arch-head" style="margin-bottom:0"><div><small>Guardrails</small><b>Softest at the top, hardest at the bottom</b></div></div>
+        <ol>
+          <li class="soft"><span>1</span><b>Instructions<small>Agent Script</small></b><p>Answer only from Knowledge; never name an event unless the search ran; never say which value was wrong on a status check.</p></li>
+          <li class="hard"><span>2</span><b>Agent controls<small>Enforced in code</small></b><p>The transfer action doesn't exist until the student confirms; the platform asks for confirmation before any booking.</p></li>
+          <li class="hard"><span>3</span><b>Business rules<small>Flow and Apex</small></b><p>Weekday 9–5 Eastern only; email must match the application; Apex is the only source of dollar figures.</p></li>
+          <li class="wall"><span>4</span><b>Access control<small>Least privilege</small></b><p>A dedicated agent user that can't edit or delete existing records; Apex runs in user mode.</p></li>
+          <li class="wall"><span>5</span><b>Einstein Trust Layer<small>Platform</small></b><p>PII masking, zero data retention, toxicity and prompt-injection guards the model can't bypass.</p></li>
+        </ol>
+        <p class="ladder-foot">When a rule slipped in testing, it moved down a layer. In the "I'm Priya's father" attack the model reached the booking confirmation, and the Flow's email check still refused it.</p>
+      </div>
+
+      <div class="decision-list">
+        <div class="d-ack"><b>Facts come from records</b><span>Tuition, credits and fees live on Salesforce records and are calculated in Apex, so answers are exact and labelled 2026–27.</span><code>LLM writes · Apex calculates</code></div>
+        <div><b>State across turns</b><span>Every turn restarts at the router, so variables keep a student inside a booking or registration until it's done.</span><code>active_flow · before_reasoning</code></div>
+        <div class="d-ack"><b>Honest handoff</b><span>Live chat is offered only during advising hours and only if an advisor is online. Otherwise RamBot offers bookable call times.</span><code>hours + presence → chat · else → book</code></div>
+        <div class="d-ex"><b>Test as the agent user</b><span>The first real booking failed on a permission an admin test would never catch. Every action now has a test that runs as the agent.</span><code>System.runAs(agentUser)</code></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="demo">
+      <div class="section-label">06 / Demo: one student</div>
+      <h2>One student, from first question to an advisor.</h2>
+      <div class="demo-grid">
+        <ol class="journey" id="journey">
+          <li data-step="0"><span>01</span><div><b>Program match</b><small>Ranks 15 programs for a data role and an F-1 visa.</small></div></li>
+          <li data-step="1"><span>02</span><div><b>Exact cost</b><small>Apex adds tuition, fees and living costs.</small></div></li>
+          <li data-step="2"><span>03</span><div><b>Register for an event</b><small>A real event, saved as a Campaign Member.</small></div></li>
+          <li data-step="3"><span>04</span><div><b>Lead captured</b><small>Routed to the advisors' queue with context.</small></div></li>
+          <li data-step="4"><span>05</span><div><b>Guardrail</b><small>A status check with the wrong email is refused.</small></div></li>
+          <li data-step="5"><span>06</span><div><b>Human handoff</b><small>The advisor gets the chat and a summary.</small></div></li>
+        </ol>
+        <div>
+          <div class="mock-label">Simulated replay · based on test runs · the live chat is linked below</div>
+          <div class="chat">
+            <div class="chat-head"><span class="avatar">R</span><div><b>RamBot</b><small>Gabelli graduate admissions</small></div><span class="pill-live">Agentforce</span></div>
+            <div class="chat-body" id="chat-body" aria-live="polite"><p class="chat-empty" id="chat-empty">Press <b>Next step</b> to play the conversation. Each reply shows the action or guardrail behind it.</p></div>
+            <div class="chat-controls"><button type="button" id="next-btn">Next step</button><button type="button" id="reset-btn">Restart</button><span id="step-count">0 / 6</span></div>
+          </div>
+          <p class="demo-note">Replies are shortened. <a href="https://orgfarm-74f758c996-dev-ed.develop.my.site.com/ESWRamBotWebCha1794095724605vforcesite/RamBotChatTest" target="_blank" rel="noopener">Try the real agent ↗</a> (Developer Edition org, so it can be slow; handoff only connects when an advisor is online).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section result" id="result">
+      <div class="section-label">07 / Results</div>
+      <h2>Proven in testing, not assumed.</h2>
+      <div class="result-grid">
+        <div class="bars" role="img" aria-label="Regression suite: routing 90.5% to 100%, actions 66.7% to 97.6%, responses 88.1% to 92.9%">
+          <div class="score-row"><span>Routing</span><div class="score-bar"><i style="width:100%"></i><s style="left:90.5%"></s></div><b>100% <em>was 90.5</em></b></div>
+          <div class="score-row"><span>Actions</span><div class="score-bar"><i style="width:97.6%"></i><s style="left:66.7%"></s></div><b>97.6% <em>was 66.7*</em></b></div>
+          <div class="score-row"><span>Responses</span><div class="score-bar"><i style="width:92.9%"></i><s style="left:88.1%"></s></div><b>92.9% <em>was 88.1</em></b></div>
+          <div class="legend-line"><span><i style="background:var(--ok)"></i>Latest run</span><span><i style="background:#ff9a85"></i>First suite (v12)</span></div>
+          <small>42-case regression suite · *first actions score was mostly test-file errors, since corrected</small>
+        </div>
+        <div>
+          <div class="stat-grid">
+            <div><b>0</b><span>data leaks or unauthorised changes in 25 attacks, checked with data snapshots</span></div>
+            <div><b>~3 s</b><span>from the student confirming to the advisor receiving the chat</span></div>
+            <div><b>0</b><span>security findings in the agent's Apex on rescan, down from 46 High across the project, after moving to user mode</span></div>
+            <div><b>21</b><span>agent versions, all from Git, including a full move to a new org</span></div>
+          </div>
+          <p class="callout">These are results from a demo org with test data. In a real engagement I'd size the business value in discovery: monthly inquiry volume, share of repeat questions, cost of an advisor hour and handle time on escalations.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="next">
+      <div class="section-label">08 / What's next</div>
+      <h2>The demo proves the pattern. Production would prove the value.</h2>
+      <div class="grid-3 criteria-grid">
+        <div><b>Keep it current</b><span>MuleSoft to the system of record for fees and deadlines; Data Cloud re-crawls pages; every content set has an owner.</span></div>
+        <div><b>Reach more students</b><span>Agentforce Voice for a phone line with natural voices and a pronunciation dictionary; portal sign-in for applicants.</span></div>
+        <div><b>Prove it continuously</b><span>Regression, security and code scans on every change; deflection and escalation-reason reports for leadership.</span></div>
+      </div>
+      <div class="reflection">
+        <div>
+          <small>Reflection</small>
+          <p><strong>Instructions are guidance; guardrails belong in the platform.</strong> The model makes RamBot easy to talk to. The records, rules and permissions underneath are what make it safe to trust with student data.</p>
+          <p class="muted">A portfolio project built on public Fordham admissions content. It is not an official Fordham system, and every student record is made-up test data.</p>
+        </div>
+        <div class="links">
+          <a class="button" href="https://github.com/Yeshprabhu03/rambot-agentforce">Read the source ↗</a>
+          <a class="button secondary" href="https://github.com/Yeshprabhu03/rambot-agentforce/blob/main/rambot_progress_log.md">Read the build log ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><span>Yeshwanth Dayananda · RamBot case study</span><span>Agentforce portfolio project · 2026</span></footer>
+  <script>
+    const arch = document.getElementById('arch');
+    arch.querySelectorAll('.arch-toggle button').forEach((b) => b.addEventListener('click', () => {
+      arch.dataset.view = b.dataset.view;
+      arch.querySelectorAll('.arch-toggle button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+
+    // Chat replay. Content follows recorded test runs; replies are shortened.
+    const steps = [
+      { user: "I'm an engineer in India. I want a data or AI role and I'll need an F-1 visa. Which program fits?",
+        bot: "Based on your engineering background and data goal, my top match is the <b>MS in Business Analytics</b>: STEM-designated, F-1 eligible, 30 credits, as little as 12 months full-time. I can also compare it with other options or estimate the cost.",
+        act: ['<code>Find Programs · Apex</code>', '<code class="guard">STEM + F-1 filter in code</code>'] },
+      { user: "What would the MSBA cost me as an international student, with living costs?",
+        bot: "Estimated 2026–27 total: <b>$116,396</b>.<ul><li>Tuition $69,090 (30 credits × $2,303)</li><li>Fees and enrichment $5,070 · international fee $50</li><li>Health insurance $5,232 · living costs $36,954</li></ul>",
+        act: ['<code>Estimate Program Cost · Apex</code>', '<code class="guard">no LLM arithmetic</code>'] },
+      { user: "Any events in India? Register me for the Bangalore one.",
+        bot: "Done. You're registered for <b>QS Discover Masters &amp; MBA, Bangalore</b>. To get the session link, also complete the short form on Fordham's Gabelli events page.",
+        act: ['<code>Find Info Sessions · Apex</code>', '<code>Register for Info Session · Apex</code>'],
+        rec: { cls: '', title: 'Salesforce · Campaign Member created', rows: [['Campaign', 'QS Discover · Bangalore'], ['Status', 'Responded']] } },
+      { user: "Please have a counselor follow up and email me a summary.",
+        bot: "I've passed this to the admissions team, and a counselor will follow up. A summary is on its way to your email.",
+        act: ['<code>Capture Prospect Lead · Apex</code>'],
+        rec: { cls: '', title: 'Salesforce · Lead', rows: [['Owner', 'Admissions Advisors queue'], ['Source', 'RamBot Web Chat'], ['Program interest', 'MS in Business Analytics'], ['International', 'Yes']] } },
+      { user: "Also, check application A-1003. My email is someone.else@example.com.",
+        bot: "I couldn't verify those details, so I can't share application information. Please check the application number and the email you applied with.",
+        act: ['<code>Get Application Status · Flow</code>', '<code class="block">identity check failed</code>', '<code class="guard">never says which value was wrong</code>'] },
+      { user: "Can I talk to a real person?",
+        bot: "An admissions advisor is online now. Shall I connect you? I'll pass along a short summary so you don't have to repeat yourself.<br><br><i>Student: Yes, please.</i>",
+        act: ['<code>Check Advisor Availability · Apex</code>', '<code class="guard">transfer unlocked only after confirmation</code>', '<code>Omni-Channel → Admissions Advisors</code>'],
+        rec: { cls: 'ok', title: 'Service Console · Handoff summary for the advisor', rows: [['Student', 'Name and email from the chat'], ['Routed in', '~3 seconds']], note: 'Engineer in India targeting a data/AI role, needs F-1. Recommended MSBA; quoted $116,396 international with living costs; registered for Bangalore event; lead created. Wants to talk through next steps.' } }
+    ];
+    const body = document.getElementById('chat-body');
+    const next = document.getElementById('next-btn');
+    const count = document.getElementById('step-count');
+    const items = [...document.querySelectorAll('#journey li')];
+    let i = 0, busy = false;
+
+    function el(tag, cls, html) { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
+    function scroll() { body.scrollTop = body.scrollHeight; }
+    function mark() {
+      items.forEach((li, k) => { li.classList.toggle('done', k < i - 1); li.classList.toggle('active', k === i - 1); });
+      count.textContent = i + ' / ' + steps.length;
+      next.disabled = i >= steps.length;
+      next.textContent = i >= steps.length ? 'Done' : 'Next step';
+    }
+    function play(s, instant) {
+      const empty = document.getElementById('chat-empty'); if (empty) empty.remove();
+      body.appendChild(el('div', 'msg user', s.user));
+      const finish = () => {
+        const m = el('div', 'msg bot', s.bot);
+        m.appendChild(el('div', 'act', s.act.join('')));
+        body.appendChild(m);
+        if (s.rec) {
+          const r = el('div', 'rec ' + s.rec.cls, '<small>' + s.rec.title + '</small>');
+          const dl = el('dl');
+          s.rec.rows.forEach(([k, v]) => { dl.appendChild(el('div', null, '<dt>' + k + '</dt><dd>' + v + '</dd>')); });
+          r.appendChild(dl);
+          if (s.rec.note) r.appendChild(el('p', null, s.rec.note));
+          body.appendChild(r);
+        }
+        scroll(); busy = false;
+      };
+      if (instant) return finish();
+      const t = el('div', 'typing', '<i></i><i></i><i></i>'); body.appendChild(t); scroll();
+      setTimeout(() => { t.remove(); finish(); }, 700);
+    }
+    next.addEventListener('click', () => { if (busy || i >= steps.length) return; busy = true; play(steps[i]); i++; mark(); });
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      i = 0; busy = false; body.innerHTML = '<p class="chat-empty" id="chat-empty">Press <b>Next step</b> to play the conversation. Each reply shows the action or guardrail behind it.</p>'; mark();
+    });
+    items.forEach((li) => li.addEventListener('click', () => {
+      const target = Number(li.dataset.step) + 1;
+      if (busy) return;
+      if (target <= i) { i = 0; body.innerHTML = ''; }
+      while (i < target) { play(steps[i], true); i++; }
+      mark(); scroll();
+    }));
+    mark();
+  </script>
+</body>
+</html>

@@ -19,9 +19,8 @@
       <div class="hero-copy">
         <div class="eyebrow">Fordham Gabelli School of Business · Graduate admissions</div>
         <h1>From repeat questions <em>to answered, booked and handed off.</em></h1>
-        <p class="lede">A small admissions team answers the same questions every cycle, by email, during office hours. I built <em>RamBot</em>, an Agentforce agent that answers from approved 2026–27 content, completes real tasks in Salesforce, and hands the chat to an advisor with a summary already written.</p>
+        <p class="lede">As a graduate assistant on Gabelli's admissions team, I watched a small staff answer the same questions every cycle, by email, during office hours. I built <em>RamBot</em>, an Agentforce agent that answers from approved 2026–27 content, completes real tasks in Salesforce, and hands the chat to an advisor with a summary already written.</p>
         <div class="hero-links"><a href="#demo">See the demo ↓</a><a class="live" href="https://orgfarm-74f758c996-dev-ed.develop.my.site.com/ESWRamBotWebCha1794095724605vforcesite/RamBotChatTest">Try the live chat ↗</a><a href="#context">Read the full story ↓</a></div>
-        <p class="nda-note">Portfolio project · not an official Fordham system · all student records are test data</p>
       </div>
       <aside class="hero-cards">
         <div class="result-card">
@@ -37,7 +36,7 @@
           <div><dt>Role</dt><dd>Solution design and build (solo)</dd></div>
           <div><dt>Platform</dt><dd>Agentforce · Service Cloud · Data Cloud</dd></div>
           <div><dt>Scope</dt><dd>1 agent · 11 subagents · Apex and Flow actions</dd></div>
-          <div><dt>Status</dt><dd>Live in a Developer Edition org · still evolving</dd></div>
+          <div><dt>Status</dt><dd>Shown to the admissions team · not launched to students</dd></div>
         </dl>
       </aside>
     </section>
@@ -58,11 +57,12 @@
 
     <section class="section" id="context">
       <div class="section-label">01 / Context</div>
-      <h2>The ask sounds like a chatbot. The real job is trust.</h2>
+      <h2>The ask sounds like "answer questions". The metric is "turn visitors into applicants".</h2>
       <div class="two-col">
-        <p>Graduate admissions is a small team serving a large, time-pressed audience. A school would ask for "a chatbot for the website", but a bot that only answers FAQs would not touch the real work: capturing interest, checking applications and getting students to an advisor. And because it touches student records, money and appointments, a wrong answer is real harm, not a cosmetic bug.</p>
+        <div><p>I worked on this team as a graduate assistant, so the problem came from the inside: a small staff serving a large, time-pressed audience, with the same questions arriving every cycle and spiking around deadlines. The easy ask is "a chatbot for the website", but a bot that only answers FAQs would not touch the real work: capturing interest, checking applications and getting students to an advisor. And because it touches student records, money and appointments, a wrong answer is real harm, not a cosmetic bug.</p>
+        <p class="callout"><strong>The pivot.</strong> My first version served students who had already applied: mostly status checks. But admissions is measured on new applicants, so I refocused RamBot as a recruiting assistant: program match, exact cost, info sessions and lead capture. Status checks stayed, behind an identity check.</p></div>
         <div class="mandate">
-          <div><small>A school would ask for</small><ul><li>Answers outside office hours</li><li>Less repeat email</li><li>More leads from the website</li></ul></div>
+          <div><small>The obvious ask</small><ul><li>Answers outside office hours</li><li>Less repeat email</li><li>More leads from the website</li></ul></div>
           <div class="mandate-arrow" aria-hidden="true">→</div>
           <div class="mandate-focus"><small>Buildable use case</small><b>Answer, act on records and hand off, without putting student data at risk</b></div>
         </div>
@@ -79,11 +79,13 @@
       <div class="section-label">02 / What testing taught me</div>
       <h2>Each failure pointed to the same lesson: the model needs a boundary.</h2>
       <p>I treated every test run as discovery. The defects were rarely about language. They were about facts, rules and proof.</p>
-      <div class="grid-4 finding-grid">
+      <div class="grid-3 finding-grid">
         <article><b>01</b><h3>Content goes stale</h3><p>An old page kept producing a $114K Executive MBA price. Outdated pages were removed and prices moved into records.</p></article>
         <article><b>02</b><h3>LLMs shouldn't do money math</h3><p>Every dollar figure now comes from an Apex cost estimator, never from the model.</p></article>
         <article><b>03</b><h3>Instructions slip</h3><p>The agent once booked a Sunday 7 PM slot despite being told not to. The rule moved into the Flow.</p></article>
         <article><b>04</b><h3>The grader can be fooled</h3><p>The AI grader passed an answer with two invented events. Facts are now checked against traces and data.</p></article>
+        <article><b>05</b><h3>Preview isn't production</h3><p>Live chat broke on the fourth turn while Preview passed. The fast router sent messages to a safety route, so I switched to the standard reasoning router.</p></article>
+        <article><b>06</b><h3>Masking can change behaviour</h3><p>The Trust Layer masked the email and the model hesitated on status checks. The lookup now runs from code as soon as both values are in.</p></article>
       </div>
     </section>
 
@@ -185,7 +187,7 @@
           <li data-step="5"><span>06</span><div><b>Human handoff</b><small>The advisor gets the chat and a summary.</small></div></li>
         </ol>
         <div>
-          <div class="mock-label">Simulated replay · based on test runs · the live chat is linked below</div>
+          <div class="mock-label">Replay of a test run · the live chat is linked below</div>
           <div class="chat">
             <div class="chat-head"><span class="avatar">R</span><div><b>RamBot</b><small>Gabelli graduate admissions</small></div><span class="pill-live">Agentforce</span></div>
             <div class="chat-body" id="chat-body" aria-live="polite"><p class="chat-empty" id="chat-empty">Press <b>Next step</b> to play the conversation. Each reply shows the action or guardrail behind it.</p></div>
@@ -214,7 +216,7 @@
             <div><b>0</b><span>security findings in the agent's Apex on rescan, down from 46 High across the project, after moving to user mode</span></div>
             <div><b>21</b><span>agent versions, all from Git, including a full move to a new org</span></div>
           </div>
-          <p class="callout">These are results from a demo org with test data. In a real engagement I'd size the business value in discovery: monthly inquiry volume, share of repeat questions, cost of an advisor hour and handle time on escalations.</p>
+          <p class="callout">In a pilot I'd measure what admissions is judged on: chat-to-lead conversion and questions resolved without staff, then advisor time on escalations. I'd size it in discovery from monthly inquiry volume, the share of repeat questions and the cost of an advisor hour.</p>
         </div>
       </div>
     </section>
@@ -225,13 +227,13 @@
       <div class="grid-3 criteria-grid">
         <div><b>Keep it current</b><span>MuleSoft to the system of record for fees and deadlines; Data Cloud re-crawls pages; every content set has an owner.</span></div>
         <div><b>Reach more students</b><span>Agentforce Voice for a phone line with natural voices and a pronunciation dictionary; portal sign-in for applicants.</span></div>
-        <div><b>Prove it continuously</b><span>Regression, security and code scans on every change; deflection and escalation-reason reports for leadership.</span></div>
+        <div><b>Prove it continuously</b><span>Regression, security and code scans on every change; chat-to-lead conversion, questions resolved without staff and escalation reasons reported to leadership.</span></div>
       </div>
       <div class="reflection">
         <div>
           <small>Reflection</small>
           <p><strong>Instructions are guidance; guardrails belong in the platform.</strong> The model makes RamBot easy to talk to. The records, rules and permissions underneath are what make it safe to trust with student data.</p>
-          <p class="muted">A portfolio project built on public Fordham admissions content. It is not an official Fordham system, and every student record is made-up test data.</p>
+          <p class="muted">Built on public Fordham admissions content and shown to the admissions team; every student record is test data.</p>
         </div>
         <div class="links">
           <a class="button" href="https://github.com/Yeshprabhu03/rambot-agentforce">Read the source ↗</a>

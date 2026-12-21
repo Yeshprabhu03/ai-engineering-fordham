@@ -392,3 +392,10 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px var(--pa
   .rec dl{grid-template-columns:1fr}
   .chat-controls span{display:none}
 }
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.trust-cols{margin-top:24px;margin-bottom:0}
+.trust-cols .criteria-grid{margin-bottom:0}
+.trust-label{display:block;font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--signal);margin-bottom:10px}
+.finding-grid p+p{margin-top:10px;color:var(--text)}
+@media(max-width:620px){.grid-2{grid-template-columns:1fr}}

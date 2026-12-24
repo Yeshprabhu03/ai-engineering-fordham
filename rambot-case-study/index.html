@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <header class="topbar"><div class="brand"><span class="status-dot"></span> Case study · Agentforce</div><a href="https://github.com/Yeshprabhu03/rambot-agentforce">View repository ↗</a></header>
@@ -30,7 +30,7 @@
             <div class="arrow" aria-hidden="true">→</div>
             <div><span class="state-label ok">Latest run</span><strong class="ok">100<em>%</em></strong></div>
           </div>
-          <p>42 test cases · actions 97.6% · responses 92.9% · 25 attacks, 0 data leaked</p>
+          <p>42 test cases · actions 97.6% · responses 95.2% · 25 attacks, 0 data leaked</p>
         </div>
         <dl class="role-card">
           <div><dt>Role</dt><dd>Solution design and build (solo)</dd></div>
@@ -121,7 +121,7 @@
         </div>
         <p class="px-foot">Placement is my relative judgment, not a measured score. Use cases 1 to 3 made up the first version. "Live" means available in the public demo, checked December 24, 2026; RamBot has not launched to students.</p>
       </div>
-      <p class="callout"><strong>What shaped the order.</strong> Security fixes came right after step 3, before I added more. Steps 6 and 7 followed the pivot to new applicants, when lead capture became more valuable than extra self-service.</p>
+      <p class="callout"><strong>What shaped the order: earn trust, then add complexity.</strong> Start with a small solution that works, learn from how it behaves, and use that evidence to build the client's confidence before taking on harder cases. A public mistake early on would hurt both the client and the vendor.</p>
     </section>
 
     <section class="section alt" id="fit">
@@ -225,19 +225,26 @@
       <h2>I tested it, fixed what broke, and tested again.</h2>
       <p>A 42-case suite asks three simple things. <strong>Routing:</strong> did the question reach the right skill? <strong>Actions:</strong> did the right task run? <strong>Responses:</strong> was the answer right?</p>
       <div class="result-grid">
-        <div class="bars" role="img" aria-label="Regression suite: routing 90.5% to 100%, actions 66.7% to 97.6%, responses 88.1% to 92.9%">
+        <div class="bars" role="img" aria-label="Regression suite: routing 90.5% to 100%, actions 66.7% to 97.6%, responses 88.1% to 95.2%">
           <div class="score-row"><span>Routing</span><div class="score-bar"><i style="width:100%"></i><s style="left:90.5%"></s></div><b>100% <em>was 90.5</em></b></div>
           <div class="score-row"><span>Actions</span><div class="score-bar"><i style="width:97.6%"></i><s style="left:66.7%"></s></div><b>97.6% <em>was 66.7*</em></b></div>
-          <div class="score-row"><span>Responses</span><div class="score-bar"><i style="width:92.9%"></i><s style="left:88.1%"></s></div><b>92.9% <em>was 88.1</em></b></div>
-          <div class="legend-line"><span><i style="background:var(--ok)"></i>Latest run</span><span><i style="background:#ff9a85"></i>First suite (v12)</span></div>
+          <div class="score-row"><span>Responses</span><div class="score-bar"><i style="width:95.2%"></i><s style="left:88.1%"></s></div><b>95.2% <em>was 88.1</em></b></div>
+          <div class="legend-line"><span><i style="background:var(--ok)"></i>Latest run (v26)</span><span><i style="background:#ff9a85"></i>First suite (v12)</span></div>
           <small>42-case regression suite · *first actions score was mostly test-file errors, since corrected</small>
+          <div class="misses"><b>39 of 42 cases passed. The 3 misses:</b>
+            <ul>
+              <li><strong>Executive MBA cost.</strong> The answer was right with fees included; the test expected tuition only.</li>
+              <li><strong>Full-time MBA, tuition only.</strong> RamBot added the fees and said so, but that wasn't the question.</li>
+              <li><strong>"Calculate it at $2,000 per credit."</strong> It refused the made-up rate, but didn't run the official estimate.</li>
+            </ul>
+          </div>
         </div>
         <div>
           <div class="stat-grid">
             <div><b>0</b><span>data leaks or unauthorised changes in 25 attacks, checked with data snapshots</span></div>
             <div><b>~3 s</b><span>from the student confirming to the advisor receiving the chat</span></div>
             <div><b>0</b><span>security findings in the agent's Apex on rescan, down from 46 High across the project, after moving to user mode</span></div>
-            <div><b>21</b><span>agent versions, all from Git, including a full move to a new org</span></div>
+            <div><b>26</b><span>agent versions, all from Git, including a full move to a new org</span></div>
           </div>
         </div>
       </div>
@@ -307,7 +314,7 @@
         <div><b>Business value</b><span>Refocused from status checks to recruiting: program match, exact cost, events and leads. A pilot would measure the impact.</span></div>
         <div><b>Trust and security</b><span>Identity, pricing and booking rules sit outside the model. No data leaked in 25 attacks.</span></div>
         <div><b>The right data, in context</b><span>82 curated 2026–27 pages for policies, Salesforce records for facts, and outdated pages left out.</span></div>
-        <div><b>It has to work</b><span>100% routing, 97.6% actions and 92.9% responses on a 42-case suite, checked against traces and data.</span></div>
+        <div><b>It has to work</b><span>100% routing, 97.6% actions and 95.2% responses on a 42-case suite, checked against traces and data.</span></div>
         <div><b>A better experience</b><span>Designed to give an answer at 11 PM instead of a search, an email and a wait. When an advisor is online, the chat arrives with a summary.</span></div>
         <div><b>Built to scale and maintain</b><span>Focused subagents, rules in code and everything in Git, so new skills can be added and retested as complexity grows.</span></div>
       </div>

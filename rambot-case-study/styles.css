@@ -386,7 +386,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px var(--pa
 @media (max-width:680px){
   .ladder li{grid-template-columns:24px 1fr}
   .ladder li p{grid-column:1 / -1}
-  .score-row{grid-template-columns:64px 1fr 104px}
+  .score-row{grid-template-columns:70px 1fr 124px;gap:10px}
   .score-row>b{font-size:14px}
   .stat-grid{grid-template-columns:1fr}
   .rec dl{grid-template-columns:1fr}
@@ -501,3 +501,9 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px var(--pa
   .px-dot{width:44px;margin-left:-22px}
   .px-dot .px-tip{position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto;margin:0}
 }
+
+/* Testing: why the misses missed */
+.misses{border-top:1px solid #4d3340;padding-top:14px;font-size:14px;line-height:1.45;color:#e0d2d8}
+.misses>b{color:#fff;font-size:15px}
+.misses ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
+.misses strong{color:#fff}

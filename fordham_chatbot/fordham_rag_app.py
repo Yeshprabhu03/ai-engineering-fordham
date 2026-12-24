@@ -13,6 +13,7 @@ import pickle
 from rank_bm25 import BM25Okapi
 import gc
 import re
+import json
 
 
 
@@ -308,8 +309,44 @@ def load_data():
         st.stop()
         return None, None, None
 
+
+@st.cache_resource
+def load_agentforce_current_data():
+    """Load the public 2026-27 knowledge snapshot shared with Agentforce."""
+    data_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "agentforce_current_data.json")
+    try:
+        with open(data_path, "r", encoding="utf-8") as f:
+            bundle = json.load(f)
+    except Exception as e:
+        st.warning(f"Current admissions data could not be loaded: {e}")
+        return [], None
+
+    chunks = []
+    for source in bundle.get("documents", []):
+        content = source.get("content", "")
+        if not content:
+            continue
+        start = 0
+        while start < len(content):
+            chunk_text = content[start:start + 1200].strip()
+            if chunk_text:
+                chunks.append({
+                    "filename": source.get("filename", "current admissions data"),
+                    "source_url": source.get("source_url", "#"),
+                    "content": chunk_text,
+                })
+            if start + 1200 >= len(content):
+                break
+            start += 1000
+
+    if not chunks:
+        return [], None
+    tokenized = [re.findall(r"\w+", item["content"].lower()) for item in chunks]
+    return chunks, BM25Okapi(tokenized)
+
 # Load Data
 df_chunks, embeddings_array, bm25_index = load_data()
+agentforce_current_chunks, agentforce_current_bm25 = load_agentforce_current_data()
 # Force GC to clear any temp artifacts from loading
 gc.collect()
 print(">>> DATA LOADING: Complete, GC run.")
@@ -406,10 +443,11 @@ if prompt:
                 embeddings_norm = embeddings_array / np.linalg.norm(embeddings_array, axis=1)[:, np.newaxis]
                 vector_scores = np.dot(embeddings_norm, query_norm)
                 
+                tokenized_query = re.findall(r'\w+', prompt.lower())
+
                 # B. Hybrid Search logic
                 if bm25_index:
                     # BM25 Search (Matching the regex tokenizer used in preparation)
-                    tokenized_query = re.findall(r'\w+', prompt.lower())
                     bm25_scores = bm25_index.get_scores(tokenized_query)
 
                     
@@ -430,19 +468,45 @@ if prompt:
                 top_k_indices = np.argsort(final_scores)[::-1][:top_k]
                 results = df_chunks.iloc[top_k_indices]
                 
-                # Context
-                context_list = []
+                # Retrieve the curated Agentforce snapshot separately so current cycle data
+                # can take precedence over older pages in the 49k-document corpus.
+                current_results = []
+                if agentforce_current_bm25 is not None:
+                    current_scores = agentforce_current_bm25.get_scores(tokenized_query)
+                    current_order = np.argsort(current_scores)[::-1]
+                    source_counts = {}
+                    for idx in current_order:
+                        if current_scores[idx] <= 0:
+                            break
+                        item = agentforce_current_chunks[int(idx)]
+                        fname = item["filename"]
+                        if source_counts.get(fname, 0) >= 2:
+                            continue
+                        current_results.append(item)
+                        source_counts[fname] = source_counts.get(fname, 0) + 1
+                        if len(current_results) >= 6:
+                            break
+
+                # Current 2026-27 Agentforce sources come first; legacy corpus remains
+                # available for broader questions and historical context.
+                current_context = [
+                    f"CURRENT AGENTFORCE 2026-27 SOURCE: {item['filename']} ({item['source_url']})\nCONTENT: {item['content']}"
+                    for item in current_results
+                ]
+                legacy_context = []
                 for i, row in results.iterrows():
                     fname = row.get('filename', 'unknown')
                     url = row.get('url', '#')
-                    context_list.append(f"SOURCE: {fname} ({url})\nCONTENT: {row['content']}")
-                context_block = "\n\n---\n\n".join(context_list)
+                    legacy_context.append(f"LEGACY CORPUS SOURCE: {fname} ({url})\nCONTENT: {row['content']}")
+                context_block = "\n\n---\n\n".join(current_context + legacy_context)
             
             # 2. Answer
             system_message = (
                 "You are the Fordham University AI Assistant (RamBot). "
                 "Answer the user's question concisely using the provided context. "
                 "Always cite your sources if possible. "
+                "When current Agentforce 2026-27 sources are present, prefer them over legacy corpus excerpts for current fees, deadlines, program details, and eligibility. "
+                "Do not invent or infer a current deadline or cost when retrieved sources do not support it. "
                 "If the context doesn't contain the answer, say you don't know."
                 "If the user asks for an opinion (e.g., 'best campus'), provide a neutral comparison based on the features of each option in the context. "
                 "If the context contains valid data (even if formatted as a messy table), try to extract the relevant answer."
@@ -473,10 +537,18 @@ if prompt:
                     message_placeholder.markdown(full_response + "▌")
             message_placeholder.markdown(full_response)
             
-            # Append sources accordion
+            # Append current Agentforce citations first, then legacy corpus sources.
             with st.expander("View Sources"):
+                seen_current = set()
+                for item in current_results:
+                    key = (item["filename"], item["source_url"])
+                    if key in seen_current:
+                        continue
+                    seen_current.add(key)
+                    st.markdown(f"**[Current: {item['filename']}]({item['source_url']})**")
+                    st.caption(item["content"][:200] + "...")
                 for i, row in results.iterrows():
-                    st.markdown(f"**[{row['filename']}]({row['url']})**")
+                    st.markdown(f"**[Legacy: {row['filename']}]({row['url']})**")
                     st.caption(row['content'][:200] + "...")
 
             # Add to history

@@ -427,3 +427,12 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px var(--pa
 /* Conclusion */
 .possibilities{margin-bottom:32px}
 .reflection .closing{color:var(--ink);font-size:clamp(24px,2.7vw,36px);font-weight:700;line-height:1.18;letter-spacing:-.03em;margin:10px 0 18px}
+
+/* Testing: what broke and what changed, both columns kept on phones */
+.section>.lesson-table{margin-top:32px;margin-bottom:20px;color:var(--ink)}
+.lesson-table{table-layout:fixed}
+.lesson-table td:first-child{font-weight:500}
+.lesson-table td:last-child{background:#eef8f6;color:#0b5a50}
+.result>p strong{color:#fff}
+.result>.callout strong{color:var(--ink)}
+@media (max-width:680px){.lesson-table th:last-child,.lesson-table td:last-child{display:table-cell}}

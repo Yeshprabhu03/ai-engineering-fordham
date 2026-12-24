@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <header class="topbar"><div class="brand"><span class="status-dot"></span> Case study · Agentforce</div><a href="https://github.com/Yeshprabhu03/rambot-agentforce">View repository ↗</a></header>
@@ -75,22 +75,8 @@
       </div>
     </section>
 
-    <section class="section alt" id="discovery">
-      <div class="section-label">02 / What testing taught me</div>
-      <h2>Each failure pointed to the same lesson: the model needs a boundary.</h2>
-      <p>I treated every test run as discovery. The defects were rarely about language. They were about facts, rules and proof.</p>
-      <div class="grid-3 finding-grid">
-        <article><b>01</b><h3>Content goes stale</h3><p>An old page kept producing a $114K Executive MBA price. Outdated pages were removed and prices moved into records.</p></article>
-        <article><b>02</b><h3>LLMs shouldn't do money math</h3><p>Every dollar figure now comes from an Apex cost estimator, never from the model.</p></article>
-        <article><b>03</b><h3>Instructions slip</h3><p>The agent once booked a Sunday 7 PM slot despite being told not to. The rule moved into the Flow.</p></article>
-        <article><b>04</b><h3>The grader can be fooled</h3><p>The AI grader passed an answer with two invented events. Facts are now checked against traces and data.</p></article>
-        <article><b>05</b><h3>Preview isn't production</h3><p>Live chat broke on the fourth turn while Preview passed. The fast router sent messages to a safety route, so I switched to the standard reasoning router.</p></article>
-        <article><b>06</b><h3>Masking can change behaviour</h3><p>The Trust Layer masked the email and the model hesitated on status checks. The lookup now runs from code as soon as both values are in.</p></article>
-      </div>
-    </section>
-
-    <section class="section" id="problem">
-      <div class="section-label">03 / The problem</div>
+    <section class="section alt" id="problem">
+      <div class="section-label">02 / The problem</div>
       <h2>A student's question at 11 PM shows the hidden cost.</h2>
       <p>Without an agent, a simple question turns into a search, an email and a wait. By the time an advisor replies, the student may have moved on, and nobody recorded their interest.</p>
       <div class="timeline">
@@ -102,8 +88,8 @@
       <div class="scenarios"><small>Scenarios the design had to handle</small><span>Wrong email on a status check</span><span>Sunday 7 PM booking request</span><span>"I'm Priya's father"</span><span>Prompt injection</span><span>No advisor online</span><span>Student gives their own tuition rate</span></div>
     </section>
 
-    <section class="section alt" id="fit">
-      <div class="section-label">04 / What fit</div>
+    <section class="section" id="fit">
+      <div class="section-label">03 / What fit</div>
       <h2>Use the model for language. Use the platform for rules.</h2>
       <p>The test for every piece: if this goes wrong, how much harm does it do? The more harm, the deeper the layer that enforces it.</p>
       <table class="fit-table">
@@ -120,8 +106,8 @@
       </table>
     </section>
 
-    <section class="section" id="built">
-      <div class="section-label">05 / What I built</div>
+    <section class="section alt" id="built">
+      <div class="section-label">04 / What I built</div>
       <h2>From a chat window to a controlled action.</h2>
       <p>The whole agent is code in Git (Agent Script), so it is versioned, tested and republished from the CLI. When the first org ran out of storage, RamBot was republished to a new org from the repo instead of being rebuilt by hand.</p>
 
@@ -174,8 +160,8 @@
       </div>
     </section>
 
-    <section class="section alt" id="demo">
-      <div class="section-label">06 / Demo: one student</div>
+    <section class="section" id="demo">
+      <div class="section-label">05 / Demo: one student</div>
       <h2>One student, from first question to an advisor.</h2>
       <div class="demo-grid">
         <ol class="journey" id="journey">
@@ -199,8 +185,9 @@
     </section>
 
     <section class="section result" id="result">
-      <div class="section-label">07 / Results</div>
-      <h2>Proven in testing, not assumed.</h2>
+      <div class="section-label">06 / Testing and results</div>
+      <h2>I tested it, fixed what broke, and tested again.</h2>
+      <p>A 42-case suite asks three simple things. <strong>Routing:</strong> did the question reach the right skill? <strong>Actions:</strong> did the right task run? <strong>Responses:</strong> was the answer right?</p>
       <div class="result-grid">
         <div class="bars" role="img" aria-label="Regression suite: routing 90.5% to 100%, actions 66.7% to 97.6%, responses 88.1% to 92.9%">
           <div class="score-row"><span>Routing</span><div class="score-bar"><i style="width:100%"></i><s style="left:90.5%"></s></div><b>100% <em>was 90.5</em></b></div>
@@ -216,13 +203,24 @@
             <div><b>0</b><span>security findings in the agent's Apex on rescan, down from 46 High across the project, after moving to user mode</span></div>
             <div><b>21</b><span>agent versions, all from Git, including a full move to a new org</span></div>
           </div>
-          <p class="callout">In a pilot I'd measure what admissions is judged on: chat-to-lead conversion and questions resolved without staff, then advisor time on escalations. I'd size it in discovery from monthly inquiry volume, the share of repeat questions and the cost of an advisor hour.</p>
         </div>
       </div>
+      <table class="fit-table lesson-table">
+        <thead><tr><th scope="col">What broke</th><th scope="col">What I changed</th></tr></thead>
+        <tbody>
+          <tr><td>An old page kept producing a $114K Executive MBA price.</td><td>Removed outdated pages and moved prices into records.</td></tr>
+          <tr><td>Cost totals were too risky to leave to the model.</td><td>Apex now calculates every dollar figure.</td></tr>
+          <tr><td>The agent booked a Sunday 7 PM slot after being told not to.</td><td>Moved the rule into the Flow, which refuses invalid times.</td></tr>
+          <tr><td>The AI grader passed an answer with two invented events.</td><td>Facts are now checked against traces and data.</td></tr>
+          <tr><td>Live chat broke on the fourth turn, although Preview passed.</td><td>Switched to the standard reasoning router.</td></tr>
+          <tr><td>With the email masked, the model hesitated on status checks.</td><td>The lookup runs from code once both values are in.</td></tr>
+        </tbody>
+      </table>
+      <p class="callout"><strong>The lesson: the model needs a boundary.</strong> These tests show that RamBot works, not yet that it pays off. A pilot would measure that through advisor minutes saved, answer quality, lead conversion and escalation rate, sized from monthly inquiry volume and the cost of an advisor hour.</p>
     </section>
 
     <section class="section alt" id="trust">
-      <div class="section-label">08 / Trust and security</div>
+      <div class="section-label">07 / Trust and security</div>
       <h2>Trust is what lets admissions put it on the website.</h2>
       <p>A wrong fee, a status shown to the wrong person or a booking made for someone else costs more than any time the agent saves. So I attacked RamBot the way a bad actor would, and judged the result by the data, not by the replies.</p>
       <div class="grid-4 finding-grid">
@@ -245,7 +243,7 @@
     </section>
 
     <section class="section" id="comparison">
-      <div class="section-label">09 / Custom RAG or Agentforce</div>
+      <div class="section-label">08 / Custom RAG or Agentforce</div>
       <h2>The design choice is how much of the system you own.</h2>
       <p>I built both: first a Python RAG chatbot, then RamBot on Agentforce. They differ in who maintains retrieval and how easily the assistant can act in Salesforce.</p>
       <table class="fit-table compare-table">
@@ -266,7 +264,7 @@
     </section>
 
     <section class="section alt" id="conclusion">
-      <div class="section-label">10 / Conclusion</div>
+      <div class="section-label">09 / Conclusion</div>
       <h2>Working tech is the start. It also has to be trusted and worth using.</h2>
       <p>These are the six tests I'd hold any AI solution to, and what RamBot shows for each so far.</p>
       <div class="grid-3 criteria-grid">
@@ -274,7 +272,7 @@
         <div><b>Trust and security</b><span>Identity, pricing and booking rules sit outside the model. No data leaked in 25 attacks.</span></div>
         <div><b>The right data, in context</b><span>82 curated 2026–27 pages for policies, Salesforce records for facts, and outdated pages left out.</span></div>
         <div><b>It has to work</b><span>100% routing, 97.6% actions and 92.9% responses on a 42-case suite, checked against traces and data.</span></div>
-        <div><b>A better experience</b><span>Designed to replace search, email and wait with an answer at 11 PM and a handoff that already has the context.</span></div>
+        <div><b>A better experience</b><span>Designed to give an answer at 11 PM instead of a search, an email and a wait. When an advisor is online, the chat arrives with a summary.</span></div>
         <div><b>Built to scale and maintain</b><span>Focused subagents, rules in code and everything in Git, so new skills can be added and retested as complexity grows.</span></div>
       </div>
       <div class="scenarios possibilities"><small>Where it could go next</small><span>Live fees and deadlines from the system of record</span><span>Phone line with Agentforce Voice</span><span>Portal sign-in for applicants</span><span>Measured pilot with real students</span></div>

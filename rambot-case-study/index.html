@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <header class="topbar"><div class="brand"><span class="status-dot"></span> Case study · Agentforce</div><a href="https://github.com/Yeshprabhu03/rambot-agentforce">View repository ↗</a></header>
@@ -259,7 +259,7 @@
           <tr><td>With the email masked, the model hesitated on status checks.</td><td>The lookup runs from code once both values are in.</td></tr>
         </tbody>
       </table>
-      <p class="callout"><strong>The lesson: the model needs a boundary.</strong> These tests demonstrate function, not yet business return. A pilot would measure that through advisor minutes saved, answer quality, lead conversion and escalation rate, sized from monthly inquiry volume and the cost of an advisor hour.</p>
+      <p class="callout"><strong>The lesson: the model needs a boundary.</strong> These tests demonstrate function, not yet business return. Section 10 sets out how a pilot would measure that.</p>
     </section>
 
     <section class="section alt" id="trust">
@@ -302,12 +302,34 @@
           <tr class="verdict"><th scope="row">Best fit</th><td><b>Control over retrieval</b></td><td><b>Admissions work in Salesforce</b></td></tr>
         </tbody>
       </table>
-      <p class="callout"><strong>For this prototype, Agentforce was the stronger fit.</strong> Better data fixed the RAG app's scholarship dates, but the full cost and live events came from RamBot's actions and records. A pilot would test the value: advisor minutes saved, answer quality, lead conversion and escalation rate.</p>
+      <p class="callout"><strong>For this prototype, Agentforce was the stronger fit.</strong> Better data fixed the RAG app's scholarship dates, but the full cost and live events came from RamBot's actions and records.</p>
       <p class="compare-note">Exploratory five-question comparison (program fit, cost, deadline, scholarships, events), rerun December 24, 2026, not a controlled benchmark. Both apps matched on program fit and deadline. The RAG app now shares RamBot's public 2026–27 content, but data coverage is not identical. Treat the differences as design signals, not proof of production superiority.</p>
     </section>
 
-    <section class="section alt" id="conclusion">
-      <div class="section-label">10 / Conclusion</div>
+    <section class="section alt" id="value">
+      <div class="section-label">10 / Measuring success</div>
+      <h2>In production, I would measure business outcomes.</h2>
+      <p class="callout"><strong>Not measured yet.</strong> RamBot is a prototype and has not launched to students, so this is a measurement plan, not a set of results. The baselines and targets would be agreed with admissions before a pilot.</p>
+      <table class="fit-table compare-table value-table">
+        <thead><tr><th scope="col">Business goal</th><th scope="col">Metric</th><th scope="col">How a pilot would measure it</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Grow applications</th><td><b>Lead-to-application rate</b></td><td>RamBot leads compared with other lead sources</td></tr>
+          <tr><th scope="row">Capture more demand</th><td><b>New leads, including after hours</b></td><td>Lead records by source and time created</td></tr>
+          <tr><th scope="row">Free up staff</th><td><b>Advisor hours saved per month</b></td><td>Time spent on repeat questions, before and after</td></tr>
+          <tr><th scope="row">Respond faster</th><td><b>Time to first useful answer</b></td><td>Email reply time today, compared with chat</td></tr>
+          <tr><th scope="row">Use advisors well</th><td><b>Chats resolved without staff</b></td><td>Chats closed without a handoff, with answers checked</td></tr>
+        </tbody>
+      </table>
+      <div class="grid-3 criteria-grid value-steps">
+        <div><b>1. Baseline</b><span>Record inquiry volume, reply times and advisor effort for two weeks before launch.</span></div>
+        <div><b>2. Pilot</b><span>Launch with one program and compare it with a similar program over the same weeks.</span></div>
+        <div><b>3. Decide</b><span>Expand only if the agreed targets are met. Any student data leak stops the pilot.</span></div>
+      </div>
+      <p class="compare-note">For scale: one MSBA student represents $69,090 in tuition (30 credits at the 2026–27 rate, before scholarships). This shows what an enrollment is worth, not a forecast of RamBot's impact.</p>
+    </section>
+
+    <section class="section" id="conclusion">
+      <div class="section-label">11 / Conclusion</div>
       <h2>Working technology is the baseline. Trust and value determine adoption.</h2>
       <p>Six criteria I apply to any AI solution, and the evidence RamBot provides for each so far.</p>
       <div class="grid-3 criteria-grid">

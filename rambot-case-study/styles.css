@@ -508,3 +508,11 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px var(--pa
 .misses ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
 .misses strong{color:#fff}
 .misses p{margin:10px 0 0;font-size:13px;color:#bfa9b3}
+
+/* Measuring success: a plan, not results */
+#value .callout{margin-bottom:20px}
+.value-table td:last-child{background:none}
+.value-table thead th:last-child{color:var(--muted)}
+.value-table th:first-child{width:24%}
+.value-steps{margin-top:20px}
+@media (max-width:680px){.value-table th:first-child{width:32%}}

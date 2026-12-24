@@ -399,3 +399,31 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px var(--pa
 .trust-label{display:block;font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--signal);margin-bottom:10px}
 .finding-grid p+p{margin-top:10px;color:var(--text)}
 @media(max-width:620px){.grid-2{grid-template-columns:1fr}}
+
+/* Custom RAG vs Agentforce table: keeps all three columns on phones */
+.compare-table{table-layout:fixed}
+.compare-table th:first-child{width:22%}
+.compare-table tbody th{font:600 14px var(--sans);color:var(--ink);text-transform:none;letter-spacing:0;background:none}
+.compare-table thead th:last-child{color:var(--signal)}
+.compare-table td b{display:block;font-size:15px;color:var(--ink)}
+.compare-table td small{display:block;font:400 13px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--muted);margin-top:4px}
+.compare-table td:first-child{font-weight:400}
+.compare-table td:last-child{background:#fbeef3}
+.compare-table .group th{font:500 11px var(--mono);color:var(--signal);text-transform:uppercase;letter-spacing:.06em;background:#f7f9f8;padding-top:9px;padding-bottom:9px}
+.compare-table .verdict th,.compare-table .verdict td{border-top:2px solid var(--ink)}
+.section>.compare-note{color:var(--muted);font-size:14px;margin-top:14px}
+.compare-table+.callout{margin-top:20px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:680px){
+  .compare-table th:first-child{width:27%}
+  .compare-table th:last-child,.compare-table td:last-child{display:table-cell}
+  .compare-table th,.compare-table td{padding:10px 8px}
+  .compare-table tbody th{font-size:13px}
+  .compare-table td b{font-size:13px}
+  .compare-table td small{font-size:12px}
+  .compare-table .pill{white-space:normal;padding:3px 8px;border-radius:8px}
+}
+
+/* Conclusion */
+.possibilities{margin-bottom:32px}
+.reflection .closing{color:var(--ink);font-size:clamp(24px,2.7vw,36px);font-weight:700;line-height:1.18;letter-spacing:-.03em;margin:10px 0 18px}

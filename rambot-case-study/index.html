@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <header class="topbar"><div class="brand"><span class="status-dot"></span> Case study · Agentforce</div><a href="https://github.com/Yeshprabhu03/rambot-agentforce">View repository ↗</a></header>
@@ -244,17 +244,44 @@
       </div>
     </section>
 
-    <section class="section" id="next">
-      <div class="section-label">09 / What's next</div>
-      <h2>The demo proves the pattern. Production would prove the value.</h2>
+    <section class="section" id="comparison">
+      <div class="section-label">09 / Custom RAG or Agentforce</div>
+      <h2>The design choice is how much of the system you own.</h2>
+      <p>I built both: first a Python RAG chatbot, then RamBot on Agentforce. They differ in who maintains retrieval and how easily the assistant can act in Salesforce.</p>
+      <table class="fit-table compare-table">
+        <thead><tr><th scope="col"><span class="sr-only">Compared on</span></th><th scope="col">Custom RAG</th><th scope="col">Agentforce</th></tr></thead>
+        <tbody>
+          <tr class="group"><th colspan="3" scope="colgroup">System design</th></tr>
+          <tr><th scope="row">Retrieval pipeline</th><td><b>I own it</b><small>Ingestion to ranking, freshness and evaluation</small></td><td><b>Mostly managed</b><small>Less setup, less control</small></td></tr>
+          <tr><th scope="row">Salesforce actions</th><td><b>Extra integration</b><small>Built and maintained separately</small></td><td><b>Natural fit</b><small>Records, Apex, Flow, identity checks, advisor routing</small></td></tr>
+          <tr class="group"><th colspan="3" scope="colgroup">Where answers differed in a five-question check</th></tr>
+          <tr><th scope="row">MSBA cost</th><td><span class="pill open">Too general</span><small>24-credit estimate for a 30-credit program</small></td><td><span class="pill yes">Program-specific</span></td></tr>
+          <tr><th scope="row">Scholarship dates</th><td><span class="pill open">Wrong program</span><small>Online dates for an on-campus question</small></td><td><span class="pill yes">More complete</span></td></tr>
+          <tr><th scope="row">Upcoming events</th><td><span class="pill open">No event record</span></td><td><span class="pill yes">More complete</span></td></tr>
+          <tr class="verdict"><th scope="row">Best fit</th><td><b>Control over retrieval</b></td><td><b>Admissions work in Salesforce</b></td></tr>
+        </tbody>
+      </table>
+      <p class="callout"><strong>For this prototype, Agentforce was the stronger fit.</strong> A pilot would test the value: advisor minutes saved, answer quality, lead conversion and escalation rate.</p>
+      <p class="compare-note">Exploratory five-question comparison (program fit, cost, deadline, scholarships, events), not a controlled benchmark. Public sources overlapped, but data coverage was not identical. Treat the differences as design signals, not proof of production superiority.</p>
+    </section>
+
+    <section class="section alt" id="conclusion">
+      <div class="section-label">10 / Conclusion</div>
+      <h2>Working tech is the start. It also has to be trusted and worth using.</h2>
+      <p>These are the six tests I'd hold any AI solution to, and what RamBot shows for each so far.</p>
       <div class="grid-3 criteria-grid">
-        <div><b>Keep it current</b><span>MuleSoft to the system of record for fees and deadlines; Data Cloud re-crawls pages; every content set has an owner.</span></div>
-        <div><b>Reach more students</b><span>Agentforce Voice for a phone line with natural voices and a pronunciation dictionary; portal sign-in for applicants.</span></div>
-        <div><b>Prove it continuously</b><span>Regression, security and code scans on every change; chat-to-lead conversion, questions resolved without staff and escalation reasons reported to leadership.</span></div>
+        <div><b>Business value</b><span>Refocused from status checks to recruiting: program match, exact cost, events and leads. A pilot would measure the impact.</span></div>
+        <div><b>Trust and security</b><span>Identity, pricing and booking rules sit outside the model. No data leaked in 25 attacks.</span></div>
+        <div><b>The right data, in context</b><span>82 curated 2026–27 pages for policies, Salesforce records for facts, and outdated pages left out.</span></div>
+        <div><b>It has to work</b><span>100% routing, 97.6% actions and 92.9% responses on a 42-case suite, checked against traces and data.</span></div>
+        <div><b>A better experience</b><span>Designed to replace search, email and wait with an answer at 11 PM and a handoff that already has the context.</span></div>
+        <div><b>Built to scale and maintain</b><span>Focused subagents, rules in code and everything in Git, so new skills can be added and retested as complexity grows.</span></div>
       </div>
+      <div class="scenarios possibilities"><small>Where it could go next</small><span>Live fees and deadlines from the system of record</span><span>Phone line with Agentforce Voice</span><span>Portal sign-in for applicants</span><span>Measured pilot with real students</span></div>
       <div class="reflection">
         <div>
-          <small>Reflection</small>
+          <small>Closing thought</small>
+          <p class="closing">AI earns its place when it solves a real business problem, people can trust it, and it stays manageable as it grows.</p>
           <p><strong>Instructions are guidance; guardrails belong in the platform.</strong> The model makes RamBot easy to talk to. The records, rules and permissions underneath are what make it safe to trust with student data.</p>
           <p class="muted">Built on public Fordham admissions content and shown to the admissions team; every student record is test data.</p>
         </div>

@@ -507,3 +507,4 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px var(--pa
 .misses>b{color:#fff;font-size:15px}
 .misses ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
 .misses strong{color:#fff}
+.misses p{margin:10px 0 0;font-size:13px;color:#bfa9b3}

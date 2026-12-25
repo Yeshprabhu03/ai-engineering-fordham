@@ -518,7 +518,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px var(--pa
 @media (max-width:680px){.value-table th:first-child{width:32%}}
 
 /* Conclusion: the project as one story */
-.story{list-style:none;counter-reset:story;margin:24px 0 32px;padding:0}
+.story{list-style:none;counter-reset:story;margin:24px auto 32px;padding:0}
 .story li{counter-increment:story;display:grid;grid-template-columns:36px minmax(200px,3fr) 7fr;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line)}
 .story li::before{content:counter(story);font:600 15px var(--mono);color:var(--signal)}
 .story b{font-size:17px;line-height:1.4;color:var(--ink)}
@@ -531,7 +531,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px var(--pa
 .finding-grid+.callout{margin-top:20px}
 
 /* The approach, as one quiet row above the principles */
-.process{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;margin:24px 0 0;padding:0;font:500 14px var(--mono);color:var(--ink)}
+.process{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;margin:24px auto 0;padding:0;font:500 14px var(--mono);color:var(--ink)}
 .process li{white-space:nowrap}
 .process li:not(:first-child)::before{content:"→";margin-right:10px;color:var(--signal)}
-.section .process-note{margin:10px 0 0;font-size:15px;color:var(--muted)}
+.section .process-note{margin:10px auto 0;font-size:15px;color:var(--muted)}

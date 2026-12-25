@@ -528,3 +528,9 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px var(--pa
 .story b,.reflection .closing{text-wrap:balance}
 @media (min-width:901px){.decision-list{grid-template-columns:repeat(3,1fr)}}
 .finding-grid+.callout{margin-top:20px}
+
+/* The approach, as one quiet row above the principles */
+.process{list-style:none;display:flex;flex-wrap:wrap;gap:8px 0;margin:24px 0 0;padding:0;font:500 14px var(--mono);color:var(--ink)}
+.process li{white-space:nowrap}
+.process li:not(:last-child)::after{content:"→";margin:0 10px;color:var(--signal)}
+.section .process-note{margin:10px 0 0;font-size:15px;color:var(--muted)}

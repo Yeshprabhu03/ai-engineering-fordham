@@ -535,3 +535,9 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px var(--pa
 .process li{white-space:nowrap}
 .process li:not(:first-child)::before{content:"→";margin-right:10px;color:var(--signal)}
 .section .process-note{margin:10px auto 0;font-size:15px;color:var(--muted)}
+
+/* The problem: statement first, then the example */
+#problem .callout{margin-bottom:28px}
+.section>.example-title{margin-bottom:14px;font-size:18px;color:var(--ink)}
+.result>.scenarios{margin-bottom:28px}
+.result .scenarios small{color:#bfa9b3}

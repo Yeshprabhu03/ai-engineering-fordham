@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=19" />
+  <link rel="stylesheet" href="styles.css?v=20" />
 </head>
 <body>
   <header class="topbar"><div class="brand"><span class="status-dot"></span> Case study · Agentforce</div><a href="https://github.com/Yeshprabhu03/rambot-agentforce">View repository ↗</a></header>
@@ -77,15 +77,16 @@
 
     <section class="section alt" id="problem">
       <div class="section-label">02 / The problem</div>
-      <h2>A student's question at 11 PM shows the hidden cost.</h2>
-      <p>By the time an advisor replies, the student may have moved on.</p>
+      <h2>Prospective students can't get a clear answer when they're ready to act, and admissions can lose sight of their interest.</h2>
+      <p>Information about fit, cost and next steps is spread across dozens of pages, and personal help depends on office hours. A small team answers the same questions by hand, and a question that ends in an email may never become a lead.</p>
+      <p class="callout"><strong>The challenge.</strong> Give students accurate answers at any hour, capture their interest, and bring in an advisor with the full context, without exposing student records.</p>
+      <h3 class="example-title">What this looks like at 11 PM</h3>
       <div class="timeline">
         <div class="t-stop"><span>01</span><b>Question</b><small>A student asks about fit, cost or a deadline after hours.</small></div>
         <div class="t-search"><span>02 · the gap</span><b>Search and wait</b><small>Dozens of pages, some outdated, then an email to the office.</small></div>
-        <div class="t-ack"><span>03</span><b>Advisor reply</b><small>Next business day, often re-reading the whole thread.</small></div>
-        <div class="t-ok"><span>04</span><b>Lead?</b><small>Often never captured, so leadership can't see the demand.</small></div>
+        <div class="t-ack"><span>03</span><b>Advisor reply</b><small>When the office reopens, often re-reading the whole thread.</small></div>
+        <div class="t-ok"><span>04</span><b>Lead?</b><small>May never be captured, so leadership can't see the demand.</small></div>
       </div>
-      <div class="scenarios"><small>Scenarios the design had to handle</small><span>Wrong email on a status check</span><span>Sunday 7 PM booking request</span><span>"I'm Priya's father"</span><span>Prompt injection</span><span>No advisor online</span><span>Student gives their own tuition rate</span></div>
     </section>
 
     <section class="section" id="priorities">
@@ -223,6 +224,7 @@
       <div class="section-label">07 / Testing and results</div>
       <h2>Tested, corrected and retested against 42 cases.</h2>
       <p>A 42-case suite checks three things. <strong>Routing:</strong> did the question reach the right skill? <strong>Actions:</strong> did the right task run? <strong>Responses:</strong> was the answer right?</p>
+      <div class="scenarios"><small>Scenarios the design had to handle</small><span>Wrong email on a status check</span><span>Sunday 7 PM booking request</span><span>"I'm Priya's father"</span><span>Prompt injection</span><span>No advisor online</span><span>Student gives their own tuition rate</span></div>
       <div class="result-grid">
         <div class="bars" role="img" aria-label="Regression suite: routing 90.5% to 100%, actions 66.7% to 97.6%, responses 88.1% to 97.6%">
           <div class="score-row"><span>Routing</span><div class="score-bar"><i style="width:100%"></i><s style="left:90.5%"></s></div><b>100% <em>was 90.5</em></b></div>

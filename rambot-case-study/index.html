@@ -181,10 +181,10 @@
         <div class="arch-head" style="margin-bottom:0"><div><small>Guardrails</small><b>Four checks before RamBot acts</b></div></div>
         <p class="ladder-intro">The first check guides the model, and a model can get it wrong. The other three are enforced by Salesforce, whatever the model says.</p>
         <ol>
-          <li class="soft"><span>1</span><b>Tell it the rules<small>Instructions · Agent Script</small></b><p>Answer only from approved sources. Never name an event without searching first.</p></li>
-          <li class="hard"><span>2</span><b>Limit what it can do<small>Agent controls</small></b><p>It can't transfer a chat until the student says yes. The platform asks for confirmation before any booking.</p></li>
-          <li class="hard"><span>3</span><b>Check the request<small>Business rules · Flow and Apex</small></b><p>The email must match the application. Calls are weekdays 9–5 Eastern, never on university holidays. Apex calculates every program cost estimate.</p></li>
-          <li class="wall"><span>4</span><b>Limit what it can touch<small>Permissions</small></b><p>RamBot has its own user, which can't edit applications. Its Apex runs with that user's access, with a few documented exceptions.</p></li>
+          <li class="soft"><span>1</span><b>Clear instructions<small>Agent Script</small></b><p>Answer only from approved sources. Never name an event without searching first.</p></li>
+          <li class="hard"><span>2</span><b>Restricted actions<small>Agent controls</small></b><p>RamBot can't transfer a chat until the student confirms. The platform asks for confirmation before any booking.</p></li>
+          <li class="hard"><span>3</span><b>Validated requests<small>Flow and Apex</small></b><p>The email must match the application. Calls are weekdays 9–5 Eastern, never on university holidays. Apex calculates every program cost estimate.</p></li>
+          <li class="wall"><span>4</span><b>Least-privilege access<small>Permissions</small></b><p>RamBot has its own user, which can't edit applications. Its Apex runs with that user's access, with a few documented exceptions.</p></li>
         </ol>
         <p class="ladder-foot"><strong>Example:</strong> in testing, someone claiming to be "Priya's father" tried to book for her. The model got as far as the booking confirmation. Check 3 refused it because the email didn't match. When an instruction failed in testing, I moved the rule into a stronger check.</p>
         <div class="trust-strip"><b>Einstein Trust Layer<small>Separate · model calls only</small></b><p>Salesforce's built-in protection for what goes to and from the model: PII masking, zero data retention by model providers, and screening for toxicity and prompt injection. Checks 2 to 4 don't depend on it.</p></div>

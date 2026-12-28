@@ -537,7 +537,9 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px var(--pa
 .section .process-note{margin:10px auto 0;font-size:15px;color:var(--muted)}
 
 /* The problem: statement first, then the example */
-#problem .callout{margin-bottom:28px}
+#context .callout{margin-bottom:28px}
+#context .timeline{margin-bottom:28px}
+#context .pivot{margin:24px auto 0}
 .section>.example-title{margin-bottom:14px;font-size:18px;color:var(--ink)}
 .result>.scenarios{margin-bottom:28px}
 .result .scenarios small{color:#bfa9b3}

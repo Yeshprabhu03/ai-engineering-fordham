@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=21" />
+  <link rel="stylesheet" href="styles.css?v=22" />
 </head>
 <body>
   <header class="topbar"><div class="brand"><span class="status-dot"></span> Case study · Agentforce</div><a href="https://github.com/Yeshprabhu03/rambot-agentforce">View repository ↗</a></header>
@@ -55,31 +55,11 @@
       </dl>
     </section>
 
-    <section class="section" id="context">
-      <div class="section-label">01 / Context</div>
-      <h2>The goal is to help visitors become applicants, not just answer questions.</h2>
-      <div class="two-col">
-        <div><p>Gabelli's graduate admissions team is a small staff serving a large audience. The same questions return every cycle and peak around deadlines. An FAQ chatbot could answer them, but it would leave the core work untouched: capturing interest, checking applications and connecting students with an advisor. Because that work involves student records, costs and appointments, accuracy and access control are essential.</p>
-        <p class="callout"><strong>The pivot.</strong> The first version served existing applicants, mainly with status checks. Because admissions is measured on new applicants, I refocused RamBot on recruiting: program match, exact cost, info sessions and lead capture. Status checks remain, behind an identity check.</p></div>
-        <div class="mandate">
-          <div><small>The starting point</small><ul><li>Answers outside office hours</li><li>Less repeat email</li><li>More leads from the website</li></ul></div>
-          <div class="mandate-arrow" aria-hidden="true">→</div>
-          <div class="mandate-focus"><small>My goal</small><b>Build an assistant that answers, acts on records and hands off to an advisor, without putting student data at risk</b></div>
-        </div>
-      </div>
-      <div class="grid-4 persona-grid">
-        <article><small>Prospective students</small><p>Which program fits me, what will it really cost, when's the next info session?</p><em>Need: instant, exact answers</em></article>
-        <article><small>Applicants</small><p>"Where's my application?" needs an identity check, so a public FAQ can't answer it.</p><em>Need: verified self-service</em></article>
-        <article><small>Admissions staff</small><p>Questions spike around deadlines, and escalated chats arrive with no context.</p><em>Need: fewer repeats, clean handoffs</em></article>
-        <article><small>Leadership</small><p>Little visibility into which programs people ask about, or how many inquiries become leads.</p><em>Need: demand data</em></article>
-      </div>
-    </section>
-
-    <section class="section alt" id="problem">
-      <div class="section-label">02 / The problem</div>
+    <section class="section alt" id="context">
+      <div class="section-label">01 / Problem and goal</div>
       <h2>When answers are slow or unclear, admissions can lose an interested student.</h2>
-      <p>Information about fit, cost and next steps is spread across dozens of pages, and personal help depends on office hours. A small team answers the same questions by hand, and a question that ends in an email may never become a lead.</p>
-      <p class="callout"><strong>The challenge.</strong> Give students accurate answers at any hour, capture their interest, and bring in an advisor with the full context, without exposing student records.</p>
+      <p><strong>The problem.</strong> I saw this firsthand as a graduate assistant on Gabelli's admissions team. Students asked the same questions about fit, cost and next steps because the answers were spread across dozens of pages. A small team replied by hand during office hours, and a question that ended in an email might never become a lead.</p>
+      <p class="callout"><strong>What I'm building.</strong> An Agentforce agent that helps prospective students find a program, understand the cost and take the next step at any hour. It saves their interest as a lead and hands off to an advisor with a summary, without exposing student records.</p>
       <h3 class="example-title">What this looks like at 11 PM</h3>
       <div class="timeline">
         <div class="t-stop"><span>01</span><b>Question</b><small>A student asks about fit, cost or a deadline after hours.</small></div>
@@ -87,10 +67,18 @@
         <div class="t-ack"><span>03</span><b>Advisor reply</b><small>When the office reopens, often re-reading the whole thread.</small></div>
         <div class="t-ok"><span>04</span><b>Lead?</b><small>May never be captured, so leadership can't see the demand.</small></div>
       </div>
+      <h3 class="example-title">Who it's for</h3>
+      <div class="grid-4 persona-grid">
+        <article><small>Prospective students</small><p>Which program fits me, what will it really cost, when's the next info session?</p><em>Need: instant, exact answers</em></article>
+        <article><small>Applicants</small><p>"Where's my application?" needs an identity check, so a public FAQ can't answer it.</p><em>Need: verified self-service</em></article>
+        <article><small>Admissions staff</small><p>Questions spike around deadlines, and escalated chats arrive with no context.</p><em>Need: fewer repeats, clean handoffs</em></article>
+        <article><small>Leadership</small><p>Little visibility into which programs people ask about, or how many inquiries become leads.</p><em>Need: demand data</em></article>
+      </div>
+      <p class="callout pivot"><strong>The pivot.</strong> The first version served existing applicants, mainly with status checks. But admissions is measured on new applicants, so the goal became helping visitors become applicants, not just answering questions. I refocused RamBot on program match, exact cost, info sessions and lead capture. Status checks remain, behind an identity check.</p>
     </section>
 
     <section class="section" id="priorities">
-      <div class="section-label">03 / What to build first</div>
+      <div class="section-label">02 / What to build first</div>
       <h2>Start where value is high and complexity is low.</h2>
       <p>I weighed each use case by its value to admissions against how complex it was to build.</p>
       <div class="px">
@@ -126,7 +114,7 @@
     </section>
 
     <section class="section alt" id="fit">
-      <div class="section-label">04 / Where AI fits</div>
+      <div class="section-label">03 / Where AI fits</div>
       <h2>Use the model for language. Use the platform for rules.</h2>
       <p>The test for every piece: if this goes wrong, how much harm does it do? The more harm, the deeper the layer that enforces it.</p>
       <table class="fit-table">
@@ -144,7 +132,7 @@
     </section>
 
     <section class="section" id="built">
-      <div class="section-label">05 / What I built</div>
+      <div class="section-label">04 / What I built</div>
       <h2>One chat that answers, acts and hands off.</h2>
       <p>The whole agent is code in Git (Agent Script), so it is versioned, tested and republished from the CLI. When the first org ran out of storage, RamBot was republished to a new org from the repo instead of being rebuilt by hand.</p>
 
@@ -198,7 +186,7 @@
     </section>
 
     <section class="section alt" id="demo">
-      <div class="section-label">06 / Demo</div>
+      <div class="section-label">05 / Demo</div>
       <h2>One student, from first question to an advisor.</h2>
       <div class="demo-grid">
         <ol class="journey" id="journey">
@@ -222,7 +210,7 @@
     </section>
 
     <section class="section result" id="result">
-      <div class="section-label">07 / Testing and results</div>
+      <div class="section-label">06 / Testing and results</div>
       <h2>Tested, corrected and retested against 42 cases.</h2>
       <p>A 42-case suite checks three things. <strong>Routing:</strong> did the question reach the right skill? <strong>Actions:</strong> did the right task run? <strong>Responses:</strong> was the answer right?</p>
       <div class="scenarios"><small>Scenarios the design had to handle</small><span>Wrong email on a status check</span><span>Sunday 7 PM booking request</span><span>"I'm Priya's father"</span><span>Prompt injection</span><span>No advisor online</span><span>Student gives their own tuition rate</span></div>
@@ -260,11 +248,11 @@
           <tr><td>With the email masked, the model hesitated on status checks.</td><td>The lookup runs from code once both values are in.</td></tr>
         </tbody>
       </table>
-      <p class="callout"><strong>The lesson: the model needs a boundary.</strong> These tests demonstrate function, not yet business return. Section 10 sets out how a pilot would measure that.</p>
+      <p class="callout"><strong>The lesson: the model needs a boundary.</strong> These tests demonstrate function, not yet business return. Section 9 sets out how a pilot would measure that.</p>
     </section>
 
     <section class="section alt" id="trust">
-      <div class="section-label">08 / Trust and security</div>
+      <div class="section-label">07 / Trust and security</div>
       <h2>Trust is the condition for a public launch.</h2>
       <p>A wrong fee, a status shown to the wrong person or a booking made for someone else costs more than any time the agent saves. I ran 25 adversarial tests against RamBot and judged the results by the data, not by the replies.</p>
       <div class="grid-4 finding-grid">
@@ -277,7 +265,7 @@
     </section>
 
     <section class="section" id="comparison">
-      <div class="section-label">09 / Custom RAG or Agentforce</div>
+      <div class="section-label">08 / Custom RAG or Agentforce</div>
       <h2>The design choice is how much of the system you own.</h2>
       <p>I built both: first a Python RAG chatbot, then RamBot on Agentforce. They differ in who maintains retrieval and how easily the assistant can act in Salesforce.</p>
       <table class="fit-table compare-table">
@@ -298,7 +286,7 @@
     </section>
 
     <section class="section alt" id="value">
-      <div class="section-label">10 / Measuring success</div>
+      <div class="section-label">09 / Measuring success</div>
       <h2>In production, I would measure business outcomes.</h2>
       <h3 class="example-title">What a successful agent needs</h3>
       <div class="grid-3 criteria-grid success-grid">
@@ -325,7 +313,7 @@
     </section>
 
     <section class="section" id="conclusion">
-      <div class="section-label">11 / How I think and build</div>
+      <div class="section-label">10 / How I think and build</div>
       <h2>I start with the work, not the technology.</h2>
       <ol class="process" aria-label="How I approach a project"><li>Discover</li><li>Define</li><li>Prioritize</li><li>Set measures</li><li>Prototype</li><li>Validate</li><li>Build</li><li>Test</li><li>Iterate</li></ol>
       <p class="process-note">How I approach a project. In practice, testing often sends me back a few steps.</p>

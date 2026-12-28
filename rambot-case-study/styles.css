@@ -533,6 +533,8 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px var(--pa
 .phases b{font-size:20px;line-height:1.3}
 .phases b small{display:block;margin-top:6px;font:500 12px/1.6 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted);text-wrap:pretty}
 .phases li{padding:22px 0}
+.phases .principle{display:block;margin-top:10px}
+.phases .principle strong{color:var(--ink)}
 .phases .proof{margin-top:10px}
 .phases .proof strong{color:var(--ink)}
 

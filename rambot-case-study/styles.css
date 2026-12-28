@@ -530,11 +530,11 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px var(--pa
 @media (min-width:901px){.decision-list{grid-template-columns:repeat(3,1fr)}}
 .finding-grid+.callout{margin-top:20px}
 
-/* The approach, as one quiet row above the principles */
-.process{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;margin:24px auto 0;padding:0;font:500 14px var(--mono);color:var(--ink)}
-.process li{white-space:nowrap}
-.process li:not(:first-child)::before{content:"→";margin-right:10px;color:var(--signal)}
-.section .process-note{margin:10px auto 0;font-size:15px;color:var(--muted)}
+.phases b{font-size:20px;line-height:1.3}
+.phases b small{display:block;margin-top:6px;font:500 12px/1.6 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted);text-wrap:pretty}
+.phases li{padding:22px 0}
+.phases .proof{margin-top:10px}
+.phases .proof strong{color:var(--ink)}
 
 /* The problem: statement first, then the example */
 #context .callout{margin-bottom:28px}

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=23" />
 </head>
 <body>
   <header class="topbar"><div class="brand"><span class="status-dot"></span> Case study · Agentforce</div><a href="https://github.com/Yeshprabhu03/rambot-agentforce">View repository ↗</a></header>
@@ -315,15 +315,11 @@
     <section class="section" id="conclusion">
       <div class="section-label">10 / How I think and build</div>
       <h2>I start with the work, not the technology.</h2>
-      <ol class="process" aria-label="How I approach a project"><li>Discover</li><li>Define</li><li>Prioritize</li><li>Set measures</li><li>Prototype</li><li>Validate</li><li>Build</li><li>Test</li><li>Iterate</li></ol>
-      <p class="process-note">How I approach a project. In practice, testing often sends me back a few steps.</p>
-      <ol class="story">
-        <li><b>Understand the work first.</b><p>I look at who does the work, where it slows down and what a better outcome looks like. <span class="proof">Here, that moved the focus from status checks to recruiting.</span></p></li>
-        <li><b>Put each decision where it belongs.</b><p>I use AI for language and judgment, and code, records and permissions for anything that must be right every time. <span class="proof">RamBot explains the cost; Apex calculates it.</span></p></li>
-        <li><b>Treat trust as part of the design.</b><p>Before an agent can act, I decide what it may see, what it may change and how I'll check that those limits hold. <span class="proof">RamBot can't edit applications, and status checks require a matching email. In 25 attack tests, no data leaked.</span></p></li>
-        <li><b>Build a complete path early.</b><p>A working path from start to finish shows problems a plan can't. <span class="proof">RamBot's first version already answered questions, checked status and booked appointments.</span></p></li>
-        <li><b>Let failures change the design.</b><p>When something breaks, I ask whether the responsibility is in the wrong place. <span class="proof">After a Sunday evening booking got through, I moved the rule from the prompt into Flow.</span></p></li>
-        <li><b>Separate what works from what is proven.</b><p>A prototype shows a design can work. Only real use shows whether it helps. <span class="proof">RamBot's next test would be a pilot.</span></p></li>
+      <p class="callout"><strong>A customer says, "Improve our customer experience and reduce cost."</strong> That is an ambition, not something I can build yet. This is how I would turn it into a working solution.</p>
+      <ol class="story phases">
+        <li><b>Make it clear<small>Discover → Define → Prioritize → Set measures</small></b><p>I ask executives, stakeholders and frontline staff what they mean. "Reduce cost" may turn out to be fewer repeat calls, and "better experience" may mean solving the issue the first time. That gives us one problem, a place to start and a number to improve. <span class="proof"><strong>In RamBot:</strong> Admissions is measured on new applicants, so I moved the focus from status checks to recruiting.</span></p></li>
+        <li><b>Prove it small<small>Prototype → Validate</small></b><p>I build one complete path and put it in front of the people who will use it. They show me what a plan can't. <span class="proof"><strong>In RamBot:</strong> The first version answered questions, checked application status and booked appointments.</span></p></li>
+        <li><b>Make it dependable<small>Build → Test → Iterate</small></b><p>AI handles language; code and permissions handle anything that must be right every time. I try to break it, fix the cause and test again. <span class="proof"><strong>In RamBot:</strong> A Sunday evening booking got through in testing, so I moved the rule from the prompt into Flow.</span></p></li>
       </ol>
       <div class="reflection">
         <div>

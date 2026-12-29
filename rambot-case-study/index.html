@@ -132,7 +132,7 @@
     <section class="section" id="built">
       <div class="section-label">04 / What I built</div>
       <h2>One chat that answers, acts and hands off.</h2>
-      <p>The whole agent is code in Git (Agent Script), so it is versioned, tested and republished from the CLI. When the first org ran out of storage, RamBot was republished to a new org from the repo instead of being rebuilt by hand.</p>
+      <p>RamBot understands the request, finds the answer or takes the action, and brings in an advisor when needed.</p>
 
       <div class="arch" id="arch" data-view="built">
         <div class="arch-head">
@@ -151,10 +151,10 @@
             <div class="arch-impl built-only"><em>Agentforce Service Agent</em><em>Agent Script</em><em>Router + 10 subagents</em><p>Dedicated, least-privilege agent user. Einstein Trust Layer masks PII and screens for injection.</p></div>
             <div class="arch-impl sf-only"><em>Agentforce Service Agent</em><em class="sf">Automatic tests on every change</em><p>Same agent. Today I start the regression and security suites myself; they would run before every release.</p></div></li>
           <li><div class="arch-layer"><span>03</span><b>Knowledge and logic</b><small>Ground it and make it exact</small></div>
-            <div class="arch-impl built-only"><em>Data Library (82 pages)</em><em>Apex actions</em><em>Flows</em><p>Curated 2026–27 pages; Apex for cost, scoring, events, leads and faculty; Flow for status and booking.</p></div>
+            <div class="arch-impl built-only"><em>Data Library (82 pages)</em><em>Apex actions</em><em>Flows</em><p>Apex handles program matching, cost, events, leads, faculty and advisor calls. Flow handles application status, advising appointments and support cases.</p></div>
             <div class="arch-impl sf-only"><em>Data Library</em><em>Apex</em><em>Flows</em><em class="sf">Scheduled page refresh</em><p>Pages would update on a schedule, with an owner for each one, instead of by hand.</p></div></li>
           <li class="a-ack"><div class="arch-layer"><span>04</span><b>Data</b><small>The records it acts on</small></div>
-            <div class="arch-impl built-only"><em>Program</em><em>Application</em><em>Lead</em><em>Campaign</em><em>Appointment</em><p>Custom objects with test data stand in for the school's systems.</p></div>
+            <div class="arch-impl built-only"><em>Program</em><em>Application</em><em>Appointment</em><em>Faculty</em><em>Lead</em><em>Campaign</em><em>Case</em><p>Standard and custom Salesforce objects. Student records are test data.</p></div>
             <div class="arch-impl sf-only"><em>Salesforce records</em><em class="sf">MuleSoft</em><p>Applications and fees would come from the school's own systems, for example Slate or Banner. MuleSoft is one integration option.</p></div></li>
           <li class="a-ok"><div class="arch-layer"><span>05</span><b>People and insight</b><small>Hand off and measure</small></div>
             <div class="arch-impl built-only"><em>Omni-Channel</em><em>Service Console</em><em>Handoff summary</em><em>Dashboard</em><p>Chat routes to an online advisor with an AI-written summary; 5 reports on leads, registrations and chats.</p></div>
@@ -165,7 +165,7 @@
 
       <div class="ladder">
         <div class="arch-head" style="margin-bottom:0"><div><small>Guardrails</small><b>Four checks before RamBot acts</b></div></div>
-        <p class="ladder-intro">The first check guides the model, and a model can get it wrong. The other three are enforced by Salesforce, whatever the model says.</p>
+        <p class="ladder-intro">Check 1 tells the AI what to do, but AI can make mistakes. Checks 2 to 4 are enforced by Salesforce, so they still hold when the AI gets it wrong.</p>
         <ol>
           <li class="soft"><span>1</span><b>Clear instructions<small>Agent Script</small></b><p>Answer only from approved sources. Never name an event without searching first.</p></li>
           <li class="hard"><span>2</span><b>Restricted actions<small>Agent controls</small></b><p>RamBot can't transfer a chat until the student confirms. The platform asks for confirmation before any booking.</p></li>

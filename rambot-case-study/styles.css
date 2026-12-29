@@ -135,6 +135,7 @@ h3{font-size:17px;line-height:1.2;margin:10px 0 6px}
 .fit-table td:first-child{font-weight:600}
 .fit-table td:last-child{color:var(--text)}
 .pill{display:inline-block;padding:4px 10px;border-radius:999px;font:600 12px var(--sans);white-space:nowrap}
+.pill.ai{background:#e1eafb;color:#2353a6}
 .pill.yes{background:#dcf2ee;color:#0b6a5e}
 .pill.no{background:#fbe3de;color:#a63c27}
 .pill.open{background:#fdf0d6;color:#8a5a00}
@@ -562,3 +563,13 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px var(--pa
 .trust-strip p{margin:0;font-size:13px;line-height:1.45;color:var(--text)}
 @media (max-width:680px){.trust-strip{grid-template-columns:1fr;gap:6px}}
 .ladder .ladder-intro{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--text);max-width:none}
+
+/* Section 3: on phones, keep the reason and stack it under the task */
+@media (max-width:700px){
+  .who-table thead{display:none}
+  .who-table,.who-table tbody{display:block}
+  .who-table tr{display:block;padding:14px;border-bottom:1px solid var(--line)}
+  .who-table tr:last-child{border-bottom:0}
+  .who-table td,.who-table td:last-child{display:block;padding:0;border:0}
+  .who-table td+td{margin-top:8px}
+}

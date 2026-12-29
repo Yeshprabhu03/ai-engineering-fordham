@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=24" />
+  <link rel="stylesheet" href="styles.css?v=25" />
 </head>
 <body>
   <header class="topbar"><div class="brand"><span class="status-dot"></span> Case study · Agentforce</div><a href="https://github.com/Yeshprabhu03/rambot-agentforce">View repository ↗</a></header>
@@ -116,17 +116,15 @@
     <section class="section alt" id="fit">
       <div class="section-label">03 / Where AI fits</div>
       <h2>Use the model for language. Use the platform for rules.</h2>
-      <p>The test for every piece: if this goes wrong, how much harm does it do? The more harm, the deeper the layer that enforces it.</p>
-      <table class="fit-table">
-        <thead><tr><th>Capability</th><th>Fit</th><th>Reasoning</th></tr></thead>
+      <p>The AI handles the conversation. Anything that must be right every time, such as costs, identity checks and booking rules, is handled by Apex or Flow.</p>
+      <table class="fit-table who-table">
+        <thead><tr><th>Task</th><th>Handled by</th><th>Why</th></tr></thead>
         <tbody>
-          <tr><td>LLM for understanding and routing</td><td><span class="pill yes">Strong fit</span></td><td>A router plus 10 subagents turns messy questions into the right skill.</td></tr>
-          <tr><td>Apex for cost math and program scoring</td><td><span class="pill yes">Strong fit</span></td><td>Exact, repeatable and testable. The model never does the math.</td></tr>
-          <tr><td>Flow for booking and identity rules</td><td><span class="pill yes">Strong fit</span></td><td>The platform refuses invalid slots or mismatched emails, whatever the model says.</td></tr>
-          <tr><td>Data Library for policies and requirements</td><td><span class="pill yes">Strong fit</span></td><td>Grounded answers from 82 curated 2026–27 pages, with outdated pages left out.</td></tr>
-          <tr><td>LLM doing arithmetic or verifying identity</td><td><span class="pill no">Poor fit</span></td><td>Plausible answers can still be wrong. Never left to the model.</td></tr>
-          <tr><td>AI grader as the only test</td><td><span class="pill no">Poor fit</span></td><td>It passed invented events, so facts are also checked against traces and data.</td></tr>
-          <tr><td>Phone line with natural voices</td><td><span class="pill open">Validate next</span></td><td>Agentforce Voice needs a license. The demo uses browser voice in web chat.</td></tr>
+          <tr><td>Understand the question and send it to the right subagent</td><td><span class="pill ai">AI</span></td><td>People ask the same thing in many different ways.</td></tr>
+          <tr><td>Answer questions on policies and requirements</td><td><span class="pill ai">AI + approved pages</span></td><td>It searches 82 selected admissions pages before answering.</td></tr>
+          <tr><td>Match programs and calculate cost</td><td><span class="pill yes">Apex</span></td><td>The same inputs always give the same result.</td></tr>
+          <tr><td>Check identity before showing an application status</td><td><span class="pill yes">Flow</span></td><td>The email must match the application.</td></tr>
+          <tr><td>Book an advising appointment</td><td><span class="pill yes">Flow</span></td><td>Invalid times are refused, whatever the AI says.</td></tr>
         </tbody>
       </table>
     </section>

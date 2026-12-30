@@ -580,7 +580,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px var(--pa
 .section.result>.compare-note{color:#bfa9b3}
 
 /* Five success questions */
-.success-five{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.success-five{list-style:none;margin:0 auto 28px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .success-five li{background:#fff;border:1px solid var(--line);border-top:3px solid var(--signal);border-radius:8px;padding:12px}
 .success-five b{display:block;font-size:14px;line-height:1.25;margin-bottom:4px}
 .success-five span{display:block;font-size:13px;line-height:1.4;color:var(--muted)}

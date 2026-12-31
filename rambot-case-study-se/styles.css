@@ -620,3 +620,8 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px var(--pa
 @media (max-width:760px){.section .vm{grid-template-columns:1fr}}
 .section .fit-table+.example-title{margin-top:32px}
 .section .result-grid+.callout{margin-top:24px}
+.arch-why{margin-top:22px}
+.arch-why h3{margin:0 0 10px}
+.arch-why td small{display:block;font:400 12px var(--sans);letter-spacing:0;text-transform:none;color:var(--muted)}
+.arch-why>p{margin:12px 0 0;font-size:14px;color:var(--text)}
+.section .ladder+.example-title{margin-top:32px}

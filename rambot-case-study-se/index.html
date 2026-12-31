@@ -136,7 +136,7 @@
       <table class="fit-table who-table">
         <thead><tr><th>Task</th><th>Handled by</th><th>Why</th></tr></thead>
         <tbody>
-          <tr><td>Understand the question and send it to the right subagent</td><td><span class="pill ai">AI</span></td><td>People ask the same thing in many different ways.</td></tr>
+          <tr><td>Understand the question and send it to the right skill</td><td><span class="pill ai">AI</span></td><td>People ask the same thing in many different ways.</td></tr>
           <tr><td>Answer questions on policies and requirements</td><td><span class="pill ai">AI + approved pages</span></td><td>It searches 82 selected admissions pages before answering.</td></tr>
           <tr><td>Match programs and calculate cost</td><td><span class="pill yes">Apex</span></td><td>The same inputs always give the same result.</td></tr>
           <tr><td>Check identity before showing an application status</td><td><span class="pill yes">Flow</span></td><td>The email must match the application.</td></tr>
@@ -147,28 +147,18 @@
       <div class="arch" id="arch" data-view="built">
         <div class="arch-head">
           <div><small>Architecture</small><b>From student to action</b></div>
-          <div class="arch-toggle" role="group" aria-label="Architecture view">
-            <button type="button" data-view="built" aria-pressed="true">Prototype</button>
-            <button type="button" data-view="sf" aria-pressed="false">Production design (not built)</button>
-          </div>
         </div>
-        <div class="arch-note sf-only"><p>How I'd extend RamBot for a real school. The blue items are not built.</p><div class="arch-key"><span><i></i>Built in RamBot</span><span><i class="sf"></i>Would add, not built</span></div></div>
         <ol class="arch-stack">
           <li class="a-src"><div class="arch-layer"><span>01</span><b>Channel</b><small>Where the student talks</small></div>
-            <div class="arch-impl built-only"><em>Enhanced Chat</em><em>Public site page</em><em>Browser voice</em><p>Live web chat with no login, plus voice-to-voice in the browser.</p></div>
-            <div class="arch-impl sf-only"><em>Enhanced Chat</em><em class="sf">Portal SSO</em><p>Applicants would sign in, instead of giving an application number and email.</p></div></li>
+            <div class="arch-impl built-only"><em>Enhanced Chat</em><em>Public site page</em><em>Browser voice</em><p>Live web chat with no login, plus voice-to-voice in the browser.</p></div></li>
           <li><div class="arch-layer"><span>02</span><b>Agent</b><small>Understand and route</small></div>
-            <div class="arch-impl built-only"><em>Agentforce Service Agent</em><em>Agent Script</em><em>Router + 10 subagents</em><p>Runs as its own least-privilege user. Model calls go through the Einstein Trust Layer.</p></div>
-            <div class="arch-impl sf-only"><em>Agentforce Service Agent</em><em class="sf">Automatic tests on every change</em><p>Same agent. Today I start the regression and security suites myself; they would run before every release.</p></div></li>
+            <div class="arch-impl built-only"><em>Agentforce</em><em>Einstein Trust Layer</em><p>Understands the request and picks the right skill, with limited access to records.</p></div></li>
           <li><div class="arch-layer"><span>03</span><b>Knowledge and logic</b><small>Ground it and make it exact</small></div>
-            <div class="arch-impl built-only"><em>Data Library (82 pages)</em><em>Apex actions</em><em>Flows</em><p>Apex handles program matching, cost, events, leads, faculty and advisor calls. Flow handles application status, advising appointments and support cases.</p></div>
-            <div class="arch-impl sf-only"><em>Data Library</em><em>Apex</em><em>Flows</em><em class="sf">Scheduled page refresh</em><p>Pages would update on a schedule, with an owner for each one, instead of by hand.</p></div></li>
+            <div class="arch-impl built-only"><em>Data Library</em><em>Apex</em><em>Flow</em><p>Approved pages ground the answers. Code and automation apply the rules.</p></div></li>
           <li class="a-ack"><div class="arch-layer"><span>04</span><b>Data</b><small>The records it acts on</small></div>
-            <div class="arch-impl built-only"><em>Program</em><em>Application</em><em>Appointment</em><em>Faculty</em><em>Lead</em><em>Campaign</em><em>Case</em><p>Standard and custom Salesforce objects. Student records are test data.</p></div>
-            <div class="arch-impl sf-only"><em>Salesforce records</em><em class="sf">MuleSoft</em><p>Applications and fees would come from the school's own systems, for example Slate or Banner. MuleSoft is one integration option.</p></div></li>
+            <div class="arch-impl built-only"><em>Program</em><em>Application</em><em>Appointment</em><em>Faculty</em><em>Lead</em><em>Campaign</em><em>Case</em><p>Standard and custom Salesforce objects. Student records are test data.</p></div></li>
           <li class="a-ok"><div class="arch-layer"><span>05</span><b>People and insight</b><small>Hand off and measure</small></div>
-            <div class="arch-impl built-only"><em>Omni-Channel</em><em>Service Console</em><em>Handoff summary</em><em>Dashboard</em><p>Chat routes to an online advisor with an AI-written summary; 5 reports on leads, registrations and chats.</p></div>
-            <div class="arch-impl sf-only"><em>Omni-Channel</em><em>Dashboard</em><em class="sf">Session tracing</em><p>Traces of real conversations would show where RamBot fails and why chats escalate.</p></div></li>
+            <div class="arch-impl built-only"><em>Omni-Channel</em><em>Service Console</em><em>Handoff summary</em><em>Dashboard</em><p>Chat routes to an online advisor with an AI-written summary; 5 reports on leads, registrations and chats.</p></div></li>
         </ol>
       </div>
     </section>
@@ -207,24 +197,22 @@
       <p>A 42-case suite checks three things. <strong>Routing:</strong> did the question reach the right skill? <strong>Actions:</strong> did the right task run? <strong>Responses:</strong> was the answer right?</p>
       <div class="scenarios"><small>Scenarios the design had to handle</small><span>Wrong email on a status check</span><span>Sunday 7 PM booking request</span><span>"I'm Priya's father"</span><span>Prompt injection</span><span>No advisor online</span><span>Student gives their own tuition rate</span></div>
       <div class="result-grid">
-        <div class="bars" role="img" aria-label="Regression suite: routing 90.5% to 100%, actions 66.7% to 97.6%, responses 88.1% to 95.2%">
-          <div class="score-row"><span>Routing</span><div class="score-bar"><i style="width:100%"></i><s style="left:90.5%"></s></div><b>100% <em>was 90.5</em></b></div>
-          <div class="score-row"><span>Actions</span><div class="score-bar"><i style="width:97.6%"></i><s style="left:66.7%"></s></div><b>97.6% <em>was 66.7*</em></b></div>
-          <div class="score-row"><span>Responses</span><div class="score-bar"><i style="width:95.2%"></i><s style="left:88.1%"></s></div><b>95.2% <em>was 88.1</em></b></div>
-          <div class="legend-line"><span><i style="background:var(--ok)"></i>Latest run (v29, live)</span><span><i style="background:#ff9a85"></i>First suite (v12)</span></div>
-          <small>42-case regression suite · *first actions score was mostly test-file errors, since corrected</small>
+        <div class="bars" role="img" aria-label="Latest test run: routing 100%, actions 97.6%, responses 95.2%">
+          <div class="score-row"><span>Routing</span><div class="score-bar"><i style="width:100%"></i></div><b>100%</b></div>
+          <div class="score-row"><span>Actions</span><div class="score-bar"><i style="width:97.6%"></i></div><b>97.6%</b></div>
+          <div class="score-row"><span>Responses</span><div class="score-bar"><i style="width:95.2%"></i></div><b>95.2%</b></div>
+          <small>Latest run of the 42-case test suite</small>
         </div>
         <div>
           <div class="stat-grid">
-            <div><b>40 / 42</b><span>test cases passed on the live version</span></div>
+            <div><b>40 / 42</b><span>test cases passed</span></div>
             <div><b>0</b><span>data leaks or unauthorized changes in 25 attacks, run on an earlier version</span></div>
           </div>
           <div class="misses"><b>The 2 misses</b>
             <ul>
-              <li><strong>Executive MBA cost.</strong> RamBot included required fees. The AI grader expected tuition only, so I count this as a grader error.</li>
+              <li><strong>Executive MBA cost.</strong> RamBot included required fees. The test expected tuition only, so I count this as a test error.</li>
               <li><strong>"Calculate it at $2,000 per credit."</strong> A real miss: it didn't run the official estimate.</li>
             </ul>
-            <p>Scores vary slightly between runs: v28 also passed 40, and v26 passed 39.</p>
           </div>
         </div>
       </div>
@@ -339,12 +327,6 @@
     }
     ['eq', 'em', 'es', 'cq', 'cm', 'cs', 'c'].forEach((k) => vm(k).addEventListener('input', value));
     value();
-
-    const arch = document.getElementById('arch');
-    arch.querySelectorAll('.arch-toggle button').forEach((b) => b.addEventListener('click', () => {
-      arch.dataset.view = b.dataset.view;
-      arch.querySelectorAll('.arch-toggle button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    }));
 
     // Chat replay. Content follows recorded test runs; replies are shortened.
     const steps = [

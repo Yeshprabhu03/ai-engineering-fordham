@@ -11,6 +11,8 @@ from rank_bm25 import BM25Okapi
 import pickle
 import re
 
+from rag_search import unique_rows
+
 load_dotenv()
 
 # Configuration
@@ -86,7 +88,11 @@ def load_and_chunk_data(source_path):
                 })
             start += (chunk_size - overlap)
             
-    return pd.DataFrame(all_chunks)
+    df_chunks = pd.DataFrame(all_chunks)
+    if df_chunks.empty:
+        return df_chunks
+    # Copied files ("index 2.md") would otherwise be embedded and returned twice.
+    return df_chunks.iloc[unique_rows(df_chunks)].reset_index(drop=True)
 
 def generate_embeddings(df_chunks):
     print(f"Generating embeddings using OpenAI ({MODEL_NAME})...")

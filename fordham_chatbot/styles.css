@@ -1,0 +1,94 @@
+@import url("https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&display=swap");
+
+:root {
+  --maroon: #860038;
+  --maroon-deep: #5a0026;
+  --ink: #2a1a20;
+  --muted: #6d5a62;
+  --tint: #f8edf1;
+  --line: #e6d3db;
+}
+
+/* Streamlit's own frame */
+[data-testid="stHeader"] { display: none; }
+[data-testid="stElementContainer"]:has(style) { display: none; }
+[data-testid="stMain"] { overflow-x: clip; }
+.stApp { background: #fff; color: var(--ink); }
+[data-testid="stMainBlockContainer"] { max-width: 800px; padding: 0 20px 48px; }
+[data-testid="stBottomBlockContainer"] { max-width: 800px; padding: 12px 20px 20px; }
+
+/* Streamlit pulls the next element up over custom blocks */
+[data-testid="stMarkdownContainer"]:has(> .hero, > .topbar, > .starters) { margin-bottom: 0; }
+
+/* Bands that reach both edges of the screen */
+.hero, .topbar { width: 100vw; margin-left: calc(50% - 50vw); background: var(--maroon-deep); color: #fff; }
+
+.hero { position: relative; height: clamp(330px, 46vh, 430px); overflow: hidden; }
+.hero svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-text { position: relative; max-width: 1180px; margin: 0 auto; padding: clamp(32px, 7vh, 72px) 24px 0; }
+.hero-text > * { max-width: min(470px, 40vw); }  /* stay clear of the tower */
+.hero h1 { font: 700 clamp(34px, 4.4vw, 50px)/1.05 "Zilla Slab", Georgia, serif; color: #fff; padding: 0; margin: 0 0 14px; }
+.hero p { font-size: 17px; line-height: 1.5; color: #fff; margin: 0; }
+
+.topbar {
+  position: fixed; top: 0; left: 0; margin: 0; z-index: 5;
+  display: flex; align-items: center; gap: 12px; padding: 12px max(20px, calc(50vw - 380px)); height: 64px;
+}
+[data-testid="stMainBlockContainer"]:has(.topbar) { padding-top: 76px; }
+.topbar svg { width: 30px; height: 34px; flex: none; }
+.topbar b { font: 700 24px/1 "Zilla Slab", Georgia, serif; }
+
+/* Starter questions and the new chat button */
+[data-testid="stMarkdownContainer"] .starters { font-size: 17px; font-weight: 600; margin: 12px 0 0; }
+[class*="st-key-starter"], [class*="st-key-starter"] .stButton { width: 100%; }
+.stButton > button {
+  min-height: 56px; width: 100%; justify-content: flex-start; text-align: left; padding: 12px 16px;
+  background: var(--tint); color: var(--maroon-deep); border: 1px solid transparent; border-radius: 10px;
+}
+.stButton > button > * { justify-content: flex-start; }
+[class*="st-key-starter"] button > * { width: 100%; }
+.stButton > button p { font-size: 16px; font-weight: 500; line-height: 1.35; text-align: left; }
+.stButton > button:hover { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+.stButton > button:focus-visible { outline: 3px solid var(--maroon); outline-offset: 2px; box-shadow: none; }
+.st-key-new_chat { position: fixed; top: 10px; right: max(20px, calc(50vw - 380px)); width: auto; z-index: 6; }
+.st-key-new_chat button { min-height: 44px; width: auto; background: #fff; }
+[data-testid="stMarkdownContainer"] .notice { font-size: 14px; line-height: 1.45; color: var(--muted); margin: 4px 0 0; }
+
+/* Messages: the question is a bubble on the right, the answer is plain text */
+[data-testid="stChatMessage"] { background: none; padding: 8px 0; gap: 14px; }
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+  width: fit-content; max-width: 85%; margin-left: auto; padding: 12px 18px;
+  background: var(--maroon); border-radius: 18px 18px 4px 18px;
+}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) p { color: #fff; }
+[data-testid="stChatMessageAvatarUser"] { display: none; }
+[data-testid="stChatMessageContent"] p, [data-testid="stChatMessageContent"] li { font-size: 16.5px; line-height: 1.6; }
+[data-testid="stChatMessageContent"] :is(h1, h2, h3, h4) { font-size: 18px; line-height: 1.35; font-weight: 700; padding: 10px 0 4px; }
+[data-testid="stChatMessageContent"] a { color: var(--maroon); }
+[data-testid="stChatMessageContent"] table { display: block; overflow-x: auto; }
+[data-testid="stExpander"] details { border-color: var(--line); border-radius: 10px; }
+
+[data-testid="stChatInput"] > div { background: #fff; border: 1.5px solid #b98a9c; border-radius: 14px; }
+[data-testid="stChatInput"] > div:focus-within { border-color: var(--maroon); box-shadow: 0 0 0 3px #86003826; }
+
+@media (max-width: 640px) {
+  /* Streamlit opens a chat page at its bottom, so the welcome has to fit on one phone screen */
+  .hero { height: 325px; }
+  .hero svg { top: auto; height: 150px; }
+  .hero-text { padding: 24px 20px 0; }
+  .hero-text > * { max-width: none; }
+  .hero h1 { font-size: 32px; margin-bottom: 10px; }
+  .hero p { font-size: 16px; line-height: 1.4; }
+  [data-testid="stMainBlockContainer"] { padding-bottom: 8px; }
+  [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] { gap: 8px; }
+  [data-testid="stHorizontalBlock"] { gap: 8px; }
+  .stButton > button { min-height: 46px; padding: 8px 14px; }
+  .stButton > button p { font-size: 15px; }
+  [data-testid="stMarkdownContainer"] .notice { font-size: 13px; }
+  .topbar b { font-size: 21px; }
+  [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) { max-width: 92%; }
+}
+@media (max-width: 640px) and (max-height: 780px) {
+  .hero { height: 185px; }
+  .hero svg { display: none; }
+}

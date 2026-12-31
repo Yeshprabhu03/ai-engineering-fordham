@@ -2,260 +2,66 @@ print(">>> SCRIPT LOADING: Starting imports...")
 import streamlit as st
 import pandas as pd
 import os
-import zipfile
 import pathlib
 import numpy as np
 # from sentence_transformers import SentenceTransformer (Unused, removed to speed up build)
 import openai
-from audio_recorder_streamlit import audio_recorder
 from dotenv import load_dotenv
 import pickle
-from rank_bm25 import BM25Okapi
 import gc
-import re
 import json
+import uuid
+from datetime import datetime
+from zoneinfo import ZoneInfo
+from agent import run_agent
+from agent_tools import Toolbox
+from rag_search import CurrentIndex, dedupe_corpus
+from usage_limits import MAX_QUESTION_CHARS, UsageLimiter
 
 
 
 load_dotenv()
 
-# Page Config
-st.set_page_config(page_title="Fordham RAG", layout="wide", initial_sidebar_state="collapsed")
+APP_DIR = pathlib.Path(__file__).parent
+LOGO = APP_DIR / "data" / "fordham_logo.svg"
+MODEL = "gpt-4o-mini"
+
+STARTERS = [
+    "How much does the MS in Business Analytics cost in total?",
+    "When is the last MSBA deadline if I apply from India?",
+    "How much is law school tuition?",
+    "How do I get on-campus housing?",
+]
+
+st.set_page_config(page_title="RamBot: ask about Fordham", page_icon=str(LOGO), layout="centered")
+st.markdown(f"<style>{(APP_DIR / 'styles.css').read_text()}</style>", unsafe_allow_html=True)
 print(">>> APP START: Page config set")
 
-# --- Main App Logic ---
-
-# Check/Load Logo
-# Paths (Relative to this script)
-current_dir = os.path.dirname(os.path.abspath(__file__))
-logo_path = os.path.join(current_dir, 'data', 'fordham_logo.svg')
-
-# Custom CSS for Fordham Theme
-st.markdown(f"""
-<style>
-    /* Import Google Fonts */
-    @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600;700&display=swap');
-
-    /* Remove default Streamlit top padding */
-    .stApp > header {{
-        display: none;
-    }}
-    .main .block-container {{
-        padding-top: 2rem;
-        padding-bottom: 2rem;
-    }}
-    
-    /* Global Styles */
-    .stApp {{
-        background-color: #fcfcfc; /* Oat-like clean white */
-        font-family: 'Lato', sans-serif;
-        color: #1a1a1a;
-    }}
-    
-    /* Center the main block */
-    .main .block-container {{
-        max_width: 800px;
-        padding-top: 4rem; /* Increased to prevent logo clipping on mobile */
-        padding-bottom: 6rem; /* Space for chat input */
-    }}
-
-    /* Mobile-Optimized Facts Container */
-    .facts-container {{
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 20px;
-        flex-wrap: nowrap; /* Force horizontal on mobile */
-    }}
-    .fact-card {{
-        background: #fafafa;
-        border: 1px solid #eee;
-        border-radius: 8px;
-        padding: 10px 5px;
-        text-align: center;
-        flex: 1; /* Equal width */
-        min-width: 0; /* Allow shrinking */
-    }}
-    .fact-icon {{
-        font-size: 1.5rem;
-        margin-bottom: 5px;
-    }}
-    .fact-title {{
-        font-weight: 700;
-        font-size: 0.85rem;
-        margin: 0;
-        color: #333;
-        white-space: nowrap;
-    }}
-    .fact-sub {{
-        font-size: 0.7rem;
-        color: #666;
-        margin: 0;
-    }}
-
-    /* Mobile adjustments for mic (Covered by main media query now) */
-    /* @media (max-width: 640px) {{ ... }} */
-    
-    /* Typography */
-    h1, h2, h3 {{
-        font-family: 'Playfair Display', serif;
-        color: #860038; /* Fordham Maroon */
-        font-weight: 700;
-    }}
-    
-    /* Sidebar Styling */
-    section[data-testid="stSidebar"] {{
-        background-color: #F5F5F5;
-        border-right: 1px solid #E0E0E0;
-    }}
-    
-    /* Chat Styling */
-    .stChatMessage {{
-        background-color: transparent;
-        border: none;
-        padding: 1.5rem;
-        border-radius: 10px;
-        margin-bottom: 1rem;
-    }}
-    
-    /* User Message */
-    .stChatMessage[data-testid="stChatMessage"]:nth-child(odd) {{
-        background-color: #ffffff;
-        border: 1px solid #E0E0E0;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-    }}
-    
-    /* Assistant Message */
-    .stChatMessage[data-testid="stChatMessage"]:nth-child(even) {{
-        background-color: #F9F9F9;
-        border: 1px solid #F0F0F0;
-    }}
-
-    /* Input Field */
-    .stTextInput > div > div > input {{
-        background-color: #FFFFFF;
-        border: 1px solid #E0E0E0;
-        border-radius: 8px;
-        color: #333;
-        font-family: 'Lato', sans-serif;
-        box-shadow: none;
-    }}
-    .stTextInput > div > div > input:focus {{
-        border-color: #860038;
-        box-shadow: 0 0 0 1px #860038;
-    }}
-    
-    /* Buttons */
-    .stButton>button {{
-        background-color: #860038;
-        color: white;
-        border-radius: 6px;
-        border: none;
-        padding: 0.5rem 1rem;
-        font-weight: 600;
-        font-family: 'Lato', sans-serif;
-        transition: all 0.2s ease;
-        width: 100%;
-    }}
-    /* Constrain the Chat Input to match the main content width */
-    .stChatInput {{
-        max-width: 800px;
-        margin-left: auto;
-        margin-right: auto;
-        left: 0;
-        right: 0;
-    }}
-
-    /* Floating Microphone Positioning - Centered Overlay Strategy */
-    div.element-container:has(iframe[title="audio_recorder_streamlit.audio_recorder"]) {{
-        position: fixed;
-        bottom: 28px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 100%;
-        max-width: 800px; /* Matches the chat input width */
-        z-index: 999999;
-        height: 0px !important;
-        margin: 0px !important;
-        overflow: visible !important;
-        pointer-events: none; /* Allow clicks to pass through the container to the text input */
-        display: flex;
-        justify-content: flex-end; /* Align items to the right */
-        padding-right: 60px; /* Offset from the right edge (space for Send button) */
-    }}
-    
-    /* Make the iframe clickable and visible */
-    iframe[title="audio_recorder_streamlit.audio_recorder"] {{
-        height: 50px !important;
-        width: 50px !important;
-        pointer-events: auto; /* Re-enable clicks on the mic itself */
-    }}
-
-    /* Mobile adjustments: Adjust padding for smaller screens */
-    @media (max-width: 640px) {{
-        div.element-container:has(iframe[title="audio_recorder_streamlit.audio_recorder"]) {{
-            padding-right: 50px;
-            bottom: 35px;
-        }}
-    }}
-</style>
-""", unsafe_allow_html=True)
-
-# Clear Chat Button
-if st.button("Clear Conversation", type="primary"):
+if "messages" not in st.session_state:
     st.session_state.messages = []
-    st.rerun()
 
-# Sidebar Layout (Removed)
-# with st.sidebar:
-#     ... (Removed)
+def one_line(path):
+    """Markdown would read an indented line of SVG as a code block."""
+    return " ".join(path.read_text().split())
 
-# Model Selection (Hidden/Hardcoded)
-model = "gpt-4o-mini"
 
-# Main Header
-# Centered Logo and Title
-col1, col2, col3 = st.columns([1, 1, 1])
-with col2:
-    if os.path.exists(logo_path):
-        # Use fixed width instead of column width to keep it small
-        # Centering trigger: we use a nested column or just markdown 
-        # Easier: Just put it in a narrower center column or use st.image with width
-        # Let's try making the columns narrower to force centering
-        pass
-    
-# Actually, let's just use a single centered image approach with specific width
-if os.path.exists(logo_path):
-    col1, col2, col3 = st.columns([3, 1, 3])
-    with col2:
-        st.image(logo_path, width=80)
+TOPBAR = f'<div class="topbar">{one_line(LOGO)}<b>RamBot</b></div>'
 
-st.markdown("<h1 style='text-align: center; color: #860038;'>Fordham University AI</h1>", unsafe_allow_html=True)
-st.markdown("<p style='text-align: center; font-size: 1.1em; color: #555;'>Ask anything about programs, faculty, or campus life.</p>", unsafe_allow_html=True)
-
-# 3 Key Facts / Features (CSS Flexbox for Mobile Stability)
-st.markdown("""
-<div class="facts-container">
-    <div class="fact-card">
-        <div class="fact-icon">📚</div>
-        <p class="fact-title">~49k Docs</p>
-        <p class="fact-sub">Official Data</p>
-    </div>
-    <div class="fact-card">
-        <div class="fact-icon">🔗</div>
-        <p class="fact-title">Verifiable</p>
-        <p class="fact-sub">Citations</p>
-    </div>
-    <div class="fact-card">
-        <div class="fact-icon">🎙️</div>
-        <p class="fact-title">Voice</p>
-        <p class="fact-sub">Input</p>
-    </div>
-</div>
-""", unsafe_allow_html=True)
-
-st.markdown("---")
+# A full welcome on an empty chat, and a slim bar once it has started
+page_top = st.empty()
+if st.session_state.messages or st.session_state.get("starter"):
+    page_top.markdown(TOPBAR, unsafe_allow_html=True)
+    if st.button("New chat", key="new_chat"):
+        st.session_state.messages = []
+        st.rerun()
+else:
+    page_top.markdown(
+        f"""<div class="hero">{one_line(APP_DIR / 'hero.svg')}<div class="hero-text">
+<h1>Ask RamBot about Fordham</h1>
+<p>Tuition, deadlines, housing and campus life, answered from Fordham's own web pages with links to check.</p>
+</div></div>""".replace("\n", ""),
+        unsafe_allow_html=True,
+    )
 
 # --- 1. Data Loading & Preparation ---
 @st.cache_resource
@@ -291,7 +97,7 @@ def load_data():
         with st.spinner("Loading data..."):
             df = pd.read_pickle(corpus_path)
             print(f">>> DATA LOADING: Corpus loaded ({len(df)} rows)")
-            embeddings = np.load(embeddings_path)
+            embeddings = np.load(embeddings_path, mmap_mode="r")
             print(f">>> DATA LOADING: Embeddings loaded ({embeddings.shape})")
             
             # Load BM25
@@ -303,6 +109,14 @@ def load_data():
             else:
                 print(">>> WARNING: BM25 index not found. Hybrid search disabled.")
                 
+            # The scrape holds many repeated passages; keep one of each.
+            try:
+                df, embeddings, bm25 = dedupe_corpus(df, embeddings, bm25)
+            except ValueError as e:
+                st.error(f"Data mismatch! {e} Please regenerate data.")
+                st.stop()
+            print(f">>> DATA LOADING: {len(df)} unique passages kept")
+
             return df, embeddings, bm25
     else:
         st.error(f"Data files not found at {corpus_path}! Please run `prepare_data.py` locally to generate data.")
@@ -319,96 +133,67 @@ def load_agentforce_current_data():
             bundle = json.load(f)
     except Exception as e:
         st.warning(f"Current admissions data could not be loaded: {e}")
-        return [], None
-
-    chunks = []
-    for source in bundle.get("documents", []):
-        content = source.get("content", "")
-        if not content:
-            continue
-        start = 0
-        while start < len(content):
-            chunk_text = content[start:start + 1200].strip()
-            if chunk_text:
-                chunks.append({
-                    "filename": source.get("filename", "current admissions data"),
-                    "source_url": source.get("source_url", "#"),
-                    "content": chunk_text,
-                })
-            if start + 1200 >= len(content):
-                break
-            start += 1000
-
-    if not chunks:
-        return [], None
-    tokenized = [re.findall(r"\w+", item["content"].lower()) for item in chunks]
-    return chunks, BM25Okapi(tokenized)
+        return CurrentIndex([])
+    return CurrentIndex(bundle.get("documents", []))
 
 # Load Data
 df_chunks, embeddings_array, bm25_index = load_data()
-agentforce_current_chunks, agentforce_current_bm25 = load_agentforce_current_data()
+current_index = load_agentforce_current_data()
 # Force GC to clear any temp artifacts from loading
 gc.collect()
 print(">>> DATA LOADING: Complete, GC run.")
 
-# Robustness check: Ensure length match
-if len(df_chunks) != len(embeddings_array):
-    st.error(f"Data Mismatch! Corpus has {len(df_chunks)} rows but embeddings has {len(embeddings_array)} rows. Please regenerate data.")
-    st.stop()
+def show(text):
+    """Escape dollar signs, which Streamlit would otherwise render as math."""
+    return text.replace("$", "\\$")
 
-# Initialize Chat History
-if "messages" not in st.session_state:
-    st.session_state.messages = []
+
+@st.cache_resource
+def usage_limiter():
+    """One counter shared by every visitor."""
+    return UsageLimiter()
+
+
+def show_sources(sources):
+    if sources:
+        with st.expander("View sources"):
+            for source in sources:
+                st.markdown(f"**[{source['kind']}: {source['title']}]({source['url']})**")
+                st.caption(show(source["excerpt"]) + "...")
+
+
+def message_box(role):
+    return st.chat_message(role, avatar=str(LOGO) if role == "assistant" else None)
+
+
+if "visitor" not in st.session_state:
+    st.session_state.visitor = uuid.uuid4().hex  # random, and gone when the page is closed
 
 # Display Chat History
 for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
-        st.markdown(message["content"])
+    with message_box(message["role"]):
+        st.markdown(show(message["content"]))
+        show_sources(message.get("sources"))
 
-# Chat Input
-# Handle both text input and voice input
+prompt = st.chat_input("Ask a question about Fordham...", max_chars=MAX_QUESTION_CHARS)
+if prompt and not st.session_state.messages:
+    # Start again so the page opens with the slim bar and its "New chat" button
+    st.session_state.starter = prompt
+    st.rerun()
+prompt = prompt or st.session_state.pop("starter", None)
 
-# Place microphone just before chat input
-# The CSS above handles the positioning, so we just render it here
-audio_bytes = audio_recorder(
-    text="",
-    recording_color="#e8b62c",
-    neutral_color="#6aa36f",
-    icon_name="microphone",
-    icon_size="1x", # Smaller icon to fit the bar
-    pause_threshold=2.0,
-    # Dynamic key to force re-render after every message. 
-    # This fixes the "disappearing button" bug by resetting the component state.
-    key=f"voice_input_{len(st.session_state.messages)}"
-)
-
-voice_prompt = None
-if audio_bytes:
-    with st.spinner("Transcribing..."):
-        try:
-            # Save to temp file
-            temp_audio_path = "temp_audio.mp3"
-            with open(temp_audio_path, "wb") as f:
-                f.write(audio_bytes)
-            
-            # Transcribe with Whisper
-            client = openai.OpenAI()
-            with open(temp_audio_path, "rb") as audio_file:
-                transcript = client.audio.transcriptions.create(
-                    model="whisper-1", 
-                    file=audio_file,
-                    response_format="text"
-                )
-            
-            voice_prompt = transcript
-            os.remove(temp_audio_path)
-        except Exception as e:
-            st.error(f"Transcription failed: {e}")
-
-prompt = st.chat_input("Ask a question about Fordham...")
-
-if voice_prompt:
-    prompt = voice_prompt
+if not prompt and not st.session_state.messages:
+    st.markdown('<p class="starters">Try one of these</p>', unsafe_allow_html=True)
+    columns = st.columns(2)
+    for i, question in enumerate(STARTERS):
+        if columns[i % 2].button(question, key=f"starter_{i}"):
+            st.session_state.starter = question
+            st.rerun()
+    st.markdown(
+        '<p class="notice">RamBot is a student project, not an official Fordham service. '
+        "Confirm prices and dates with Fordham before you rely on them.</p>",
+        unsafe_allow_html=True,
+    )
 
 if prompt:
     # Check API Key
@@ -416,144 +201,66 @@ if prompt:
          st.error("OpenAI API Key not found! Please check your .env file.")
          st.stop()
          
+    today = datetime.now(ZoneInfo("America/New_York")).date()
+    allowed, limit_message = usage_limiter().take(st.session_state.visitor, today)
+    if not allowed:
+        st.warning(limit_message)
+        st.stop()
+    prompt = prompt[:MAX_QUESTION_CHARS]  # the chat box enforces this too, but only in the browser
+
     # Display user message
+    history = [{"role": m["role"], "content": m["content"]} for m in st.session_state.messages]
     st.session_state.messages.append({"role": "user", "content": prompt})
-    with st.chat_message("user"):
-        st.markdown(prompt)
+    with message_box("user"):
+        st.markdown(show(prompt))
 
     # Generate Response
-    with st.chat_message("assistant"):
+    with message_box("assistant"):
+        status = st.status("Working on it...")
         message_placeholder = st.empty()
         full_response = ""
-        
+
         try:
-            # Force GC before heavy lifting
-            gc.collect()
-            
             client = openai.OpenAI()
-            
-            # 1. Retrieve (Hybrid or Vector)
-            with st.spinner("Searching Fordham's knowledge base..."):
-                # A. Vector Search
-                response = client.embeddings.create(input=prompt, model="text-embedding-3-small")
-                query_embedding = response.data[0].embedding
-                
-                # Normalize & Dot Product
-                query_norm = query_embedding / np.linalg.norm(query_embedding)
-                embeddings_norm = embeddings_array / np.linalg.norm(embeddings_array, axis=1)[:, np.newaxis]
-                vector_scores = np.dot(embeddings_norm, query_norm)
-                
-                tokenized_query = re.findall(r'\w+', prompt.lower())
 
-                # B. Hybrid Search logic
-                if bm25_index:
-                    # BM25 Search (Matching the regex tokenizer used in preparation)
-                    bm25_scores = bm25_index.get_scores(tokenized_query)
+            def embed(text):
+                response = client.embeddings.create(input=text, model="text-embedding-3-small")
+                return response.data[0].embedding
 
-                    
-                    # Normalize BM25 scores (0-1) to match Cosine Similarity
-                    if bm25_scores.max() > 0:
-                        bm25_scores = bm25_scores / bm25_scores.max()
-                    
-                    # Weighted Fusion: 70% Vector + 30% Keyword
-                    # This gives better precision for specific codes (BM25) 
-                    # while keeping general understanding (Vector) dominant.
-                    alpha = 0.3 
-                    final_scores = (vector_scores * (1 - alpha)) + (bm25_scores * alpha)
+            toolbox = Toolbox(
+                current_index, df_chunks, embeddings_array, bm25_index,
+                embed=embed,
+                today=today,
+            )
+
+            # The model picks its own tools; show each step, then stream the answer
+            steps = 0
+            for kind, value in run_agent(client, MODEL, toolbox, history, prompt):
+                if kind in ("step", "check"):
+                    steps += kind == "step"
+                    full_response = ""
+                    message_placeholder.empty()
+                    status.write(show(value))
+                elif kind == "answer":
+                    full_response = value
                 else:
-                    final_scores = vector_scores
-                
-                # Top K
-                top_k = 5
-                top_k_indices = np.argsort(final_scores)[::-1][:top_k]
-                results = df_chunks.iloc[top_k_indices]
-                
-                # Retrieve the curated Agentforce snapshot separately so current cycle data
-                # can take precedence over older pages in the 49k-document corpus.
-                current_results = []
-                if agentforce_current_bm25 is not None:
-                    current_scores = agentforce_current_bm25.get_scores(tokenized_query)
-                    current_order = np.argsort(current_scores)[::-1]
-                    source_counts = {}
-                    for idx in current_order:
-                        if current_scores[idx] <= 0:
-                            break
-                        item = agentforce_current_chunks[int(idx)]
-                        fname = item["filename"]
-                        if source_counts.get(fname, 0) >= 2:
-                            continue
-                        current_results.append(item)
-                        source_counts[fname] = source_counts.get(fname, 0) + 1
-                        if len(current_results) >= 6:
-                            break
+                    full_response += value
+                    message_placeholder.markdown(show(full_response) + "▌")
+            message_placeholder.markdown(show(full_response))
+            label = f"Used {steps} lookup{'s' if steps != 1 else ''}" if steps else "Answered without a lookup"
+            status.update(label=label, state="complete")
 
-                # Current 2026-27 Agentforce sources come first; legacy corpus remains
-                # available for broader questions and historical context.
-                current_context = [
-                    f"CURRENT AGENTFORCE 2026-27 SOURCE: {item['filename']} ({item['source_url']})\nCONTENT: {item['content']}"
-                    for item in current_results
-                ]
-                legacy_context = []
-                for i, row in results.iterrows():
-                    fname = row.get('filename', 'unknown')
-                    url = row.get('url', '#')
-                    legacy_context.append(f"LEGACY CORPUS SOURCE: {fname} ({url})\nCONTENT: {row['content']}")
-                context_block = "\n\n---\n\n".join(current_context + legacy_context)
-            
-            # 2. Answer
-            system_message = (
-                "You are the Fordham University AI Assistant (RamBot). "
-                "Answer the user's question concisely using the provided context. "
-                "Always cite your sources if possible. "
-                "When current Agentforce 2026-27 sources are present, prefer them over legacy corpus excerpts for current fees, deadlines, program details, and eligibility. "
-                "Do not invent or infer a current deadline or cost when retrieved sources do not support it. "
-                "If the context doesn't contain the answer, say you don't know."
-                "If the user asks for an opinion (e.g., 'best campus'), provide a neutral comparison based on the features of each option in the context. "
-                "If the context contains valid data (even if formatted as a messy table), try to extract the relevant answer."
-            )
-            
-            # Construct messages with history
-            messages = [{"role": "system", "content": system_message}]
-            
-            # Add last few exchanges for context (optional, but good for "it", "they")
-            # We limit this to avoid hitting token limits with strict RAG context
-            for m in st.session_state.messages[-4:]: 
-                messages.append({"role": m["role"], "content": m["content"]})
-            
-            # Add current RAG context and question
-            # We treat the context as a system/user injection for the current turn
-            messages.append({"role": "user", "content": f"Context:\n{context_block}\n\nQuestion: {prompt}"})
-            
-            chat_completion = client.chat.completions.create(
-                model=model,
-                messages=messages,
-                stream=True
-            )
-            
-            # Stream response
-            for chunk in chat_completion:
-                if chunk.choices[0].delta.content:
-                    full_response += chunk.choices[0].delta.content
-                    message_placeholder.markdown(full_response + "▌")
-            message_placeholder.markdown(full_response)
-            
-            # Append current Agentforce citations first, then legacy corpus sources.
-            with st.expander("View Sources"):
-                seen_current = set()
-                for item in current_results:
-                    key = (item["filename"], item["source_url"])
-                    if key in seen_current:
-                        continue
-                    seen_current.add(key)
-                    st.markdown(f"**[Current: {item['filename']}]({item['source_url']})**")
-                    st.caption(item["content"][:200] + "...")
-                for i, row in results.iterrows():
-                    st.markdown(f"**[Legacy: {row['filename']}]({row['url']})**")
-                    st.caption(row['content'][:200] + "...")
+            show_sources(toolbox.sources)
+            if limit_message:
+                st.caption(limit_message)
 
-            # Add to history
-            # Only add the text response to history to keep it clean for context
-            st.session_state.messages.append({"role": "assistant", "content": full_response})
-            
+            st.session_state.messages.append(
+                {"role": "assistant", "content": full_response, "sources": toolbox.sources}
+            )
+
+        except openai.RateLimitError:  # also raised when the OpenAI account reaches its spend limit
+            status.update(label="RamBot is unavailable", state="error")
+            st.error("RamBot can't answer right now. Please try again later.")
         except Exception as e:
+            status.update(label="Something went wrong", state="error")
             st.error(f"Error: {e}")

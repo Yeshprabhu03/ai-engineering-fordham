@@ -74,7 +74,7 @@
       <table class="fit-table compare-table value-table">
         <thead><tr><th scope="col">Bottleneck</th><th scope="col">Why it matters</th><th scope="col">What I would confirm with the team</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Repeat questions</th><td>Advisor time goes to lookups instead of advising</td><td>How many a month, and how long does each take?</td></tr>
+          <tr><th scope="row">Repeat questions</th><td>Advisor time goes to lookups instead of advising</td><td>How many emails and calls a month, and how long does each type take?</td></tr>
           <tr><th scope="row">Office-hours replies</th><td>A student may move on before the answer arrives</td><td>What share arrive after hours, and how long do they wait?</td></tr>
           <tr><th scope="row">Interest left in email</th><td>No follow-up, and no view of demand</td><td>How many inquiries become leads, then applications?</td></tr>
           <tr><th scope="row">Handoffs without context</th><td>The student repeats everything</td><td>How long does an advisor spend catching up?</td></tr>
@@ -235,20 +235,24 @@
     <section class="section alt" id="value">
       <div class="section-label">06 / Business value</div>
       <h2>Estimate the value first, then prove it.</h2>
-      <p>Change the inputs to see how much advisor time could be freed for higher-value conversations.</p>
+      <p>Total time per student is hard to compare, because one sends a single email and another needs several emails and a Zoom call. So I would measure time by interaction type, then estimate how much RamBot could take on.</p>
       <div class="vm">
         <div class="vm-in">
           <small>Sample inputs · not Fordham data</small>
-          <label for="vm-q">Repeat questions per month <output id="vm-q-o"></output></label><input type="range" id="vm-q" min="100" max="2000" step="50" value="500" />
-          <label for="vm-m">Advisor minutes per question <output id="vm-m-o"></output></label><input type="range" id="vm-m" min="2" max="20" step="1" value="8" />
-          <label for="vm-s">Share resolved without staff <output id="vm-s-o"></output></label><input type="range" id="vm-s" min="10" max="80" step="5" value="40" />
+          <label for="vm-eq">Routine emails per month <output id="vm-eq-o"></output></label><input type="range" id="vm-eq" min="50" max="2000" step="50" value="400" />
+          <label for="vm-em">Minutes per email <output id="vm-em-o"></output></label><input type="range" id="vm-em" min="2" max="20" step="1" value="6" />
+          <label for="vm-es">Emails resolved without staff <output id="vm-es-o"></output></label><input type="range" id="vm-es" min="0" max="80" step="5" value="40" />
+          <label for="vm-cq">Advising calls per month <output id="vm-cq-o"></output></label><input type="range" id="vm-cq" min="0" max="200" step="5" value="40" />
+          <label for="vm-cm">Minutes per call <output id="vm-cm-o"></output></label><input type="range" id="vm-cm" min="10" max="60" step="5" value="25" />
+          <label for="vm-cs">Calls avoided <output id="vm-cs-o"></output></label><input type="range" id="vm-cs" min="0" max="60" step="5" value="20" />
           <label for="vm-c">Staff cost per hour <output id="vm-c-o"></output></label><input type="range" id="vm-c" min="20" max="80" step="5" value="35" />
         </div>
         <div class="vm-out" aria-live="polite">
           <small>Illustrative projection</small>
           <b id="vm-h"></b><span>advisor hours freed per month</span>
           <b id="vm-d"></b><span>staff capacity per year, before the cost of the solution</span>
-          <p>Questions × minutes × share resolved ÷ 60. This is time to reuse, not guaranteed savings.</p>
+          <p id="vm-split"></p>
+          <p>Each type: volume × minutes × share handled by RamBot. This is time to reuse, not guaranteed savings.</p>
         </div>
       </div>
       <p class="callout"><strong>The larger opportunity is enrollment.</strong> One MSBA student represents $69,090 in tuition (30 credits at the 2026–27 rate, before scholarships). That shows what an enrollment is worth; it is not a forecast. A pilot would show whether RamBot leads apply at a higher rate.</p>
@@ -256,11 +260,11 @@
       <table class="fit-table compare-table value-table">
         <thead><tr><th scope="col">Business goal</th><th scope="col">Metric</th><th scope="col">How a pilot would measure it</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Grow applications</th><td><b>Lead-to-application rate</b></td><td>RamBot leads compared with other lead sources</td></tr>
+          <tr><th scope="row">Free up staff</th><td><b>Deflection rate</b></td><td>Share of questions resolved with no staff involved, with answers checked</td></tr>
+          <tr><th scope="row">Use advisor time well</th><td><b>Avoided calls</b></td><td>Zoom calls per 100 inquiries, before and after</td></tr>
+          <tr><th scope="row">Respond faster</th><td><b>Response time</b></td><td>Time to first useful answer, split by office hours and after hours</td></tr>
+          <tr><th scope="row">Grow applications</th><td><b>Conversion</b></td><td>Share of leads who complete an application, compared with other lead sources</td></tr>
           <tr><th scope="row">Capture more demand</th><td><b>New leads, including after hours</b></td><td>Lead records by source and time created</td></tr>
-          <tr><th scope="row">Free up staff</th><td><b>Advisor hours saved per month</b></td><td>Time spent on repeat questions, before and after</td></tr>
-          <tr><th scope="row">Respond faster</th><td><b>Time to first useful answer</b></td><td>Email reply time today, compared with chat</td></tr>
-          <tr><th scope="row">Use advisors well</th><td><b>Chats resolved without staff</b></td><td>Chats closed without a handoff, with answers checked</td></tr>
         </tbody>
       </table>
     </section>
@@ -300,7 +304,7 @@
       <h2>A small pilot, with a clear decision at the end.</h2>
       <p>This is the path I would propose. None of it has started, and the scope and targets would be agreed with admissions.</p>
       <ol class="story phases">
-        <li><b>Agree on the baseline<small>Discover → Confirm → Set targets</small></b><p>Measure today's question volume, reply time and lead-to-application rate. Agree on which numbers would justify going further.</p></li>
+        <li><b>Agree on the baseline<small>Discover → Confirm → Set targets</small></b><p>Sample a few weeks of admissions work. Record the volume and average handling time for emails and calls, plus reply time and lead-to-application rate. Agree on which numbers would justify going further.</p></li>
         <li><b>Prove it with a small group<small>Limit scope → Launch → Measure</small></b><p>Start with public questions, cost, events and lead capture for a few programs. Leave application status out until sign-in is in place.</p></li>
         <li><b>Decide on evidence<small>Compare → Expand, adjust or stop</small></b><p>Compare results with the baseline and review them with advisors and leadership. Expand only if students get better answers and the numbers move.</p></li>
       </ol>
@@ -323,13 +327,17 @@
     const vm = (id) => document.getElementById('vm-' + id);
     const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
     function value() {
-      const q = +vm('q').value, m = +vm('m').value, s = +vm('s').value, c = +vm('c').value;
-      const hours = q * m * s / 100 / 60;
-      vm('q-o').textContent = q.toLocaleString('en-US'); vm('m-o').textContent = m + ' min';
-      vm('s-o').textContent = s + '%'; vm('c-o').textContent = usd(c);
-      vm('h').textContent = '~' + Math.round(hours); vm('d').textContent = '~' + usd(hours * 12 * c);
+      const v = (k) => +vm(k).value;
+      const email = v('eq') * v('em') * v('es') / 6000, calls = v('cq') * v('cm') * v('cs') / 6000;
+      ['eq', 'cq'].forEach((k) => { vm(k + '-o').textContent = v(k).toLocaleString('en-US'); });
+      ['em', 'cm'].forEach((k) => { vm(k + '-o').textContent = v(k) + ' min'; });
+      ['es', 'cs'].forEach((k) => { vm(k + '-o').textContent = v(k) + '%'; });
+      vm('c-o').textContent = usd(v('c'));
+      vm('h').textContent = '~' + Math.round(email + calls);
+      vm('d').textContent = '~' + usd(Math.round((email + calls) * 12 * v('c') / 100) * 100);
+      vm('split').textContent = 'Emails: ' + email.toFixed(1) + ' hours · Calls: ' + calls.toFixed(1) + ' hours';
     }
-    ['q', 'm', 's', 'c'].forEach((k) => vm(k).addEventListener('input', value));
+    ['eq', 'em', 'es', 'cq', 'cm', 'cs', 'c'].forEach((k) => vm(k).addEventListener('input', value));
     value();
 
     const arch = document.getElementById('arch');
